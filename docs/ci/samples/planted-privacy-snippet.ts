@@ -1,5 +1,3 @@
-
-
 export type MemberContact = {
   displayName: string;
   email: string;
