@@ -97,5 +97,5 @@ Write YES only after the side-by-side check. If any line would be NO, fix the fi
 ## Pull Request Information
 
 - Pull Request URL: [https://github.com/REPLACE_WITH_YOUR_PULL_REQUEST_URL](https://github.com/REPLACE_WITH_YOUR_PULL_REQUEST_URL)
-- CI Status: passed/failed/did not start
+- CI Status: passed
 - Actions Result: [Run URL or checks note]
