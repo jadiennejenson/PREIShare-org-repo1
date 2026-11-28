@@ -93,3 +93,9 @@ Write YES only after the side-by-side check. If any line would be NO, fix the fi
 - Merger lines match that role map: YES
 - The AI is an advisor only and cannot approve or merge: YES
 - This file does not add a GitHub Action and does not edit `.github/workflows/pr-ci.yml`: YES
+
+## Pull Request Information
+
+- Pull Request URL: [https://github.com/REPLACE_WITH_YOUR_PULL_REQUEST_URL](https://github.com/REPLACE_WITH_YOUR_PULL_REQUEST_URL)
+- CI Status: passed/failed/did not start
+- Actions Result: [Run URL or checks note]
