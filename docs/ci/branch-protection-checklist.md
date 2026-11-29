@@ -1,29 +1,40 @@
+## Intended branch-protection checklist
+
+Before merge, confirm the following intended controls:
+
+- Require a pull request before merging: Wanted: yes.
+- Require human approval before merge: 1 approval from an approver with the Human reviewer role.
+- Require the exact existing PR CI status check: `quality`, from `.github/workflows/pr-ci.yml`.
+- Limit merging to maintainers with the Maintainer role.
+
+Record whether GitHub actually saved each control. Intended settings do not constitute enforced rules.
+
 ## Enforcement record
 
-This section was added after the existing checklist. The sections above stay in this file. They describe the rules we intended. This section records what GitHub actually saved. Branch protection is a GitHub website setting, not code. Writing this file does not turn a rule on. A rule that did not save is not enforced. Do not describe it as on.
+This section records what GitHub actually saved. Branch protection is a GitHub website setting, not code. Writing this file does not turn a rule on. A rule that did not save is not enforced. Do not describe it as on.
 
 - Date: 2026-11-29
-- GitHub user who tried: PREIShare-org-repo1
-- Repository visibility seen on the repo page: [public / private / not sure]
-- Could open Settings and change rules: [yes, I am an admin / no, Settings was missing or save was refused]
-- Screen used: [classic branch protection / ruleset / could not open either]
+- GitHub user who tried: EdTechForLearning
+- Repository visibility seen on the repo page: not sure
+- Could open Settings and change rules: no, Settings was not attempted
+- Screen used: could not open either
 - Branch name pattern: main
 - Paid upgrade: No paid GitHub upgrade was purchased.
 
 ### Intended rules versus what saved
 
-Copy approver role names, merger role names, and the approval count from docs/ci/pr-approval-roles.md. Do not invent roles. A bullet list with the same facts is fine if you do not want a table. Result must be one of: saved, blocked by plan, blocked by missing admin, not shown, not attempted.
-
-- Require a pull request before merging. Wanted: yes. Result: [saved / blocked by plan / blocked by missing admin / not shown / not attempted]. What I saw after refresh: [e.g., Checkbox remained checked on main / Rule did not save due to free private repo plan].
-- Human approvals before merge. Count and approver roles from docs/ci/pr-approval-roles.md: 1 approval; Human reviewer / Actual Reviewer Name. Count is at least 1. The AI assistant is not an approver. Result: [saved / blocked by plan / blocked by missing admin / not shown / not attempted]. What I saw after refresh: [e.g., Required approving reviews set to 1 / Not enforced because branch protection is blocked].
-- Required status check from the existing workflow .github/workflows/pr-ci.yml. Exact check name selected, or exact name searched if it was not listed: quality. No new workflow was added. Result: [saved / blocked by plan / blocked by missing admin / not shown / not attempted]. What I saw after refresh: [e.g., quality appeared under required status checks / Could not save check].
-- Who may merge, from docs/ci/pr-approval-roles.md: Maintainer / Actual Maintainer Name. Did GitHub limit merge to those people? [yes / no / could not set]. If no, this limit is not enforced by GitHub.
+- Require a pull request before merging. Wanted: yes. Result: not attempted. What I saw after refresh: Settings and branch protection were not opened, so no result was available after refresh.
+- Human approvals before merge. Count and approver roles from docs/ci/pr-approval-roles.md: 1 approval; Human reviewer. Count is at least 1. The AI assistant is not an approver. Result: not attempted. What I saw after refresh: No approval setting was opened or changed.
+- Required status check from the existing workflow .github/workflows/pr-ci.yml. Exact check name selected, or exact name searched if it was not listed: quality. No new workflow was added. Result: not attempted. What I saw after refresh: No status-check setting was opened or changed.
+- Who may merge, from docs/ci/pr-approval-roles.md: Maintainer. Did GitHub limit merge to those people? could not set. This limit is not enforced by GitHub.
 
 ### Gaps
 
-List every rule that is not enforced and why. If a ruleset was left Disabled, say it is not enforced. If every rule you attempted saved, write that, and still list any control the page did not show, such as restricting who can merge.
-
-- [e.g., Branch protection could not be saved because the repository is private on a free GitHub plan, so PR requirement, 1 human approval, quality status check, and merge restrictions are not enforced by GitHub.]
+- Require a pull request before merging is not enforced because no change was attempted and no setting was saved.
+- Human approval by the Human reviewer role is not enforced because no change was attempted and no setting was saved.
+- The quality status check is not enforced because no change was attempted and no setting was saved.
+- Restricting merges to the Maintainer role was not set, so GitHub does not enforce that merge restriction.
+- If either classic branch protection or rulesets are left Disabled, they are not enforced.
 
 ### What humans still do
 
