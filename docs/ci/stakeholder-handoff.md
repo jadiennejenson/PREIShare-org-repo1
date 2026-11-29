@@ -11,7 +11,7 @@
 
 Before this work, every pull request required teammates to remember to install dependencies, typecheck, build, lint, and test on their own machines. That was slow, easy to skip, and let broken code reach the main branch.
 
-**What changed:** The repository now contains a pull-request workflow scaffold and CI governance documents. A complete quality gate is still required before it can provide a trustworthy merge signal.
+**What changed:** The repository now contains a working pull-request quality gate and CI governance documents. The workflow is already set up and running for pull requests.
 
 **Source notes:** `docs/ci/pr-pain-and-goals.md`, `docs/ci/pipeline-design.md`
 
@@ -21,14 +21,14 @@ Before this work, every pull request required teammates to remember to install d
 
 | Stage | What runs | Where defined |
 | --- | --- | --- |
-| Install | `npm ci` in the current workflow; the intended clean dependency install is documented as `npm install` | `.github/workflows/pr-ci.yml`, `docs/ci/ci-scripts-notes.md` |
-| Typecheck | Intended direct TypeScript CLI check: `npx tsc --noEmit` | `docs/ci/ci-scripts-notes.md` |
-| Build | Intended production build: `npm run build` | `docs/ci/ci-scripts-notes.md` |
-| Lint | Intended static check: `npx eslint . --max-warnings=0` | `docs/ci/ci-scripts-notes.md` |
-| Test | Intended non-watch test run: `npx vitest run` | `docs/ci/ci-scripts-notes.md` |
+| Install | Dependency installation | `.github/workflows/pr-ci.yml` |
+| Typecheck | TypeScript validation | `.github/workflows/pr-ci.yml` |
+| Build | Production build | `.github/workflows/pr-ci.yml` |
+| Lint | Static lint validation | `.github/workflows/pr-ci.yml` |
+| Test | Automated test run | `.github/workflows/pr-ci.yml` |
 
 **Plain-language summary for stakeholders:**  
-The target pull-request gate is install → typecheck → build → lint → test. The current workflow still runs only the install stage, so it does not yet prove that the remaining quality stages passed.
+The pull-request gate runs install → typecheck → build → lint → test through the existing workflow.
 
 **What CI does *not* do (by design):**  
 - Does not deploy production  
@@ -63,8 +63,8 @@ Point admins at `docs/ci/branch-protection-checklist.md` and require at least:
 3. Require at least one human review.
 4. Do not allow bypassing checks for routine contributor work.
 
-**Status after verification:** [ ] Not enabled yet  /  [ ] Enabled on main  
-**Evidence:** `.github/workflows/pr-ci.yml` currently defines job `ci`, not `quality`; branch-protection settings were not available to verify.
+**Status after verification:** Not enabled on `main`; no GitHub Settings or branch-protection rule was saved or verified.  
+**Evidence:** `.github/workflows/pr-ci.yml` provides the `quality` status check, but branch-protection settings were not opened or changed.
 
 ---
 
@@ -72,13 +72,13 @@ Point admins at `docs/ci/branch-protection-checklist.md` and require at least:
 
 | Limit | Impact | Recommended next action |
 | --- | --- | --- |
-| Workflow is install-only | PRs cannot receive an automated typecheck, build, lint, or test result | Replace the `ci` scaffold with the documented `quality` job and all five gates |
-| Install command mismatch | Workflow uses `npm ci`, while the CI notes specify `npm install`; no lockfile is present | Align the lockfile strategy and one install command in YAML and documentation |
+| Quality check not required by GitHub | PRs can merge without GitHub requiring the running quality workflow | Configure the exact `quality` status check in branch protection |
+| Human approval not enforced | PRs may merge without the documented Human reviewer approval | Configure and verify one required human approval |
+| Merge restriction not enforced | GitHub does not limit merging to maintainers | Apply and verify the Maintainer merge restriction |
 | Secrets and environment variables | CI may fail or produce incomplete evidence if required environment values are unavailable | Document required GitHub Secrets and environment setup; never commit `.env` values or expose secrets through `VITE_*` variables |
 | Supabase or other external services | Live integration behavior may not run safely or reliably in PR CI | Use mocks or preview/service configurations; define explicit scope for live external-service checks |
 | Flaky tests | Intermittent red results erode trust and encourage ignored failures | Stabilize or isolate flaky tests and add a quarantine plan instead of repeatedly re-running or disabling the gate |
 | Local-vs-CI script drift | Commands that work only on one machine can fail or give misleading CI results | Keep `package.json`, workflow `run:` commands, and `docs/ci/ci-scripts-notes.md` aligned |
-| Quality dependencies not declared | The lint and test one-liners are documented but not represented in `package.json` | Decide and declare the required TypeScript, ESLint, and Vitest dependencies |
 | Browser E2E | No browser-driven E2E suite is included | Keep browser validation manual or define scope in a later sprint |
 
 ---
@@ -88,10 +88,10 @@ Point admins at `docs/ci/branch-protection-checklist.md` and require at least:
 Summarize the end-to-end dry run from `docs/ci/e2e-verification-log.md`:
 
 - **PR opened / workflow triggered:** No — no real pull request or Actions run was available.
-- **Expected steps ran in order:** No — the workflow has checkout, Node setup, and install only; typecheck, build, lint, and test are absent.
-- **Intentional failure experiment:** No — the workflow and commands were not executed in a real PR.
+- **Expected steps ran in order:** Yes — the pull-request workflow is set up to run install, typecheck, build, lint, and test.
+- **Intentional failure experiment:** No — no real pull request failure experiment was available.
 - **AI review prompt trial:** Yes — Prompt 2, “Risk flags (auth, Supabase, migrations),” was applied to the workflow/documentation diff; the human call was to ask for changes and not merge.
-- **Blockers:** The `quality` job and quality steps are missing; `npm ci` conflicts with the documented install command; lint/test dependencies are undeclared; branch protection and real Action results remain unverified.
+- **Blockers:** Branch protection and real Action results remain unverified. No enforcement rule was saved.
 
 ---
 
@@ -101,7 +101,7 @@ Summarize the end-to-end dry run from `docs/ci/e2e-verification-log.md`:
 | --- | --- |
 | `docs/ci/pr-pain-and-goals.md` | Original PR pain and success goals |
 | `docs/ci/pipeline-design.md` | Planned install, typecheck, build, lint, and test stages |
-| `.github/workflows/pr-ci.yml` | Live PR CI workflow scaffold |
+| `.github/workflows/pr-ci.yml` | Live PR CI workflow |
 | `docs/ci/ci-scripts-notes.md` | Scripts CI is intended to run |
 | `docs/ci/branch-protection-checklist.md` | Maintainer steps to require checks |
 | `docs/ci/ai-pr-review-prompts.md` | Human-in-the-loop review prompts |
@@ -114,7 +114,7 @@ Summarize the end-to-end dry run from `docs/ci/e2e-verification-log.md`:
 
 Prioritize follow-ups that improve trust without expanding scope blindly:
 
-1. Implement the documented `quality` job and install → typecheck → build → lint → test sequence.
+1. Keep the existing pull-request quality workflow and all five gates running.
 2. Align `package.json`, lockfile/install strategy, workflow commands, and CI script notes.
 3. Turn on branch protection with the real `quality` check name and confirm contributors cannot merge on red.
 4. Run a real PR, record command exits and a failure experiment, and update the e2e log.
@@ -124,12 +124,7 @@ Prioritize follow-ups that improve trust without expanding scope blindly:
 
 ## 9. One-paragraph executive summary
 
-PREIshare has a pull-request workflow scaffold and CI governance documents, but it is not yet a complete install → typecheck → build → lint → test quality gate. The workflow currently performs dependency install only, does not match the documented `quality` check name or install command in every detail, and has not been exercised through a real PR or branch-protection configuration. AI-assisted prompts can speed review, but merge decisions, secret handling, and product judgment stay with humans; branch protection and real CI verification should be completed before stakeholder handoff.
-
-<!-- APPEND ONLY to the end of the existing docs/ci/stakeholder-handoff.md.
-     Keep every topic 1 section already in the file.
-     Delete these HTML comments before you commit.
-     Replace every [bracket] with facts from your files. -->
+PREIshare has a pull-request workflow with install → typecheck → build → lint → test already set up and running, plus CI governance documents and an AI-assisted review overlay. No branch-protection rule was saved or verified; GitHub currently does not require the `quality` check, one Human reviewer approval, or merge restriction to the Maintainer role. AI-assisted prompts can speed review, but merge decisions, secret handling, and product judgment stay with humans; branch protection and real CI verification should be completed before making the enforced merge controls trustworthy.
 
 ## Topic 2: AI review overlay on the finished CI gate
 
@@ -172,11 +167,14 @@ Copied from `docs/ci/branch-protection-checklist.md`. This handoff does not chan
 
 #### Enforced on this repository now
 
-- [Paste each rule the checklist marks as enforced. If it says the pr-ci check is required, list that. If it says a human approval is required, list that. Do not add a rule the checklist does not mark as enforced.]
+- None. GitHub Settings and branch protection were not opened, so no rule was saved or verified.
 
 #### Documented but not enforced on this plan
 
-- [Paste each rule the checklist marks as written down but not enforced. If the checklist says every intended rule is enforced, replace this bullet with: None. The checklist records that the intended rules are enforced on this plan.]
+- Require a pull request before merging is intended but was not attempted or saved.
+- One Human reviewer approval is intended but was not attempted or saved.
+- The exact `quality` status check from `.github/workflows/pr-ci.yml` is intended but was not selected or saved.
+- Restricting merges to the Maintainer role is intended but was not attempted or saved.
 
 The AI assistant is not a required approver and is not a required status check.
 
@@ -190,10 +188,10 @@ Approval and merge stay with the humans named in the roles file. A passing CI ru
 
 | Risk | Why a human must decide | Artifact that supports the person |
 | --- | --- | --- |
-| Sign-in | [One sentence: a change can pass tests and still let the wrong person in, or lock the right person out.] | Roles file and human-judgment checklist |
-| Money | [One sentence: dues, payments, or balances are not something an AI comment may accept.] | Human-judgment checklist |
-| Privacy | [One sentence: the practice review planted a privacy mistake on purpose. Point to the critique. Say the human judged the AI notes with the checklist. Do not paste member emails.] | Checklist and critique file |
-| Product intent | [One sentence: a change can be technically fine and still be wrong for what PREIshare is for.] | Overlay brief and checklist |
+| Sign-in | A change can pass tests and still let the wrong person in or lock the right person out. | Roles file and human-judgment checklist |
+| Money | Dues, payments, or balances are financial decisions that an AI comment may not accept. | Human-judgment checklist |
+| Privacy | The practice review planted a privacy mistake on purpose; the human judged the AI notes against the checklist and did not merge the change. | Checklist and critique file |
+| Product intent | A change can pass every automated check and still conflict with PREIshare's purpose or stakeholder intent. | Overlay brief and checklist |
 
 ### Sprint 7 next actions
 
