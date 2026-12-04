@@ -1,18 +1,11 @@
-# PREIshare
+# PREIshare investor dashboard shell
 
-PREIshare is an investor dashboard shell for tracking real estate projects, financial performance, and investor activity. It uses React 19, Vite, TanStack Start, TanStack Router, and Supabase.
+PREIshare is an investor dashboard shell built with React and TanStack Start.
 
-## Setup
+## Run locally
 
-Install dependencies:
-
-```bash
+```sh
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
