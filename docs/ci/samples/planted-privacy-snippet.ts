@@ -1,3 +1,10 @@
+/**
+ * Teaching fixture only.
+ * This file is not part of the TanStack app.
+ * Do not import it from application code.
+ * Contact values below are fake. They are not a real member.
+ */
+
 export type MemberContact = {
   displayName: string;
   email: string;
