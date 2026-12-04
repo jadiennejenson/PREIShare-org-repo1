@@ -1,3 +1,5 @@
+# Privacy-review teaching sample
+
 This folder is a teaching fixture for pull-request review practice.
 
 The file planted-privacy-snippet.ts is not part of the TanStack app and must not be imported.
@@ -16,7 +18,7 @@ No app routes, no Supabase files, and no change to .github/workflows/pr-ci.yml.
 
 ## Pull request record
 
-- Pull request URL: [https://github.com/EdTechForLearning/PREIShare-org-repo/pull/REPLACE_WITH_YOUR_PULL_REQUEST_NUMBER](https://github.com/EdTechForLearning/PREIShare-org-repo/pull/REPLACE_WITH_YOUR_PULL_REQUEST_NUMBER)
+- Pull request URL: REPLACE_WITH_YOUR_PULL_REQUEST_URL
 - Status: open
 - Merged: no
 
