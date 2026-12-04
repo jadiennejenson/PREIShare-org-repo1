@@ -3,7 +3,7 @@ import {
   Outlet,
   Scripts,
   createRootRoute,
-} from '@tanstack/react-router'
+} from '@tanstack/react-router';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -16,7 +16,7 @@ export const Route = createRootRoute({
     ],
   }),
   component: RootComponent,
-})
+});
 
 function RootComponent() {
   return (
@@ -29,5 +29,5 @@ function RootComponent() {
         <Scripts />
       </body>
     </html>
-  )
+  );
 }
