@@ -43,7 +43,7 @@ Leave these alone. They already exist in this repo:
 | --- | --- | --- | --- |
 | App shell or routes | src/main.tsx | Mounts the React application | Extend, do not replace |
 | Supabase server or browser client | src/utils/supabaseClient.ts | Initializes the Supabase client for API interactions | Reuse |
-| Listings table and row rules | migrations/2023_01_01_000000_create_listings_table.sql | Creates the listings table with necessary fields | Do not recreate this table |
+| Listings table and row rules | not found | Table name: not found | Do not recreate the listings table |
 | Search or match_properties | src/utils/match_properties.ts | Contains the logic for matching properties based on similarity | Reuse for More like this |
 | CI workflow | .github/workflows/pr-ci.yml | Runs install, typecheck, build, lint, and test on pull requests | Do not add a second workflow |
 | Hosting notes | docs/vercel-hobby-setup.md | One Hobby project and a Production URL already exist | Same project; no secrets copied here |
