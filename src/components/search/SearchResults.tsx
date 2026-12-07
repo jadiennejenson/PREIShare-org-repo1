@@ -1,23 +1,30 @@
 import { SavePropertyButton } from "../listings/SavePropertyButton";
 
-// SCAFFOLD — compare your edit to this shape. Do not replace your Sprint 5 file with this sample.
-// Keep the props, hit fields, title, address, and similarity (or score) you already render.
-// Add the button inside the loop that already draws each hit.
-
 type SearchHit = {
-  id: string;
-  // Your real hit may use property_id instead of id, plus title, address, similarity, and so on.
+  id?: string;
+  property_id?: string;
+  title?: string;
+  address?: string;
+  similarity?: number;
+  score?: number;
 };
 
 export function SearchResults({ results }: { results: SearchHit[] }) {
   return (
     <ul>
-      {results.map((hit) => (
-        <li key={hit.id}>
-          {/* Keep the existing hit text here. */}
-          <SavePropertyButton propertyId={hit.id} />
-        </li>
-      ))}
+      {results.map((hit) => {
+        const propertyId = hit.property_id ?? hit.id;
+        const matchScore = hit.similarity ?? hit.score;
+
+        return (
+          <li key={propertyId}>
+            {hit.title && <span>{hit.title}</span>}
+            {hit.address && <span>{hit.address}</span>}
+            {matchScore !== undefined && <span>Similarity: {matchScore}</span>}
+            {propertyId && <SavePropertyButton propertyId={propertyId} />}
+          </li>
+        );
+      })}
     </ul>
   );
 }
