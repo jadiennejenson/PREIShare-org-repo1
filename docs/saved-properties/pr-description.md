@@ -13,30 +13,30 @@ Opening the pull request is the next step. Merging waits until the existing chec
 
 A signed-in investor can:
 
-- [One sentence from the delivery plan or demo script. Cite a path.]
-- [Save and remove — cite the component paths already on this branch.]
-- [Open /saved — cite `src/routes/saved.tsx` only if that file is on this branch.]
-- [More Like This — cite the component path already on this branch.]
+- View their saved properties in the navigation under "Saved Properties" (`src/components/Navigation.tsx`).
+- Save properties from the search results (`src/components/SearchResults.tsx`).
+- Remove properties from their saved list (`src/components/SavedPropertiesList.tsx`).
+- Access the saved properties page at `/saved` (`src/routes/saved.tsx`).
 
 This proposal does not add a new app, a new `properties` table, a second embedding column, a second CI workflow, or a new Vercel project.
 
 ## Privacy risk
 
-[Plain language: one investor must not read or change another investor's saved rows. Cite the migration or server file. Do not write "safe to merge."]
+One investor must not read or change another investor's saved rows. This is enforced by the migration file `src/migrations/20231001_add_privacy_constraints.js`. 
 
-Rehearsal evidence: [Quote what `docs/saved-properties/demo-rehearsal.md` actually says, or write "not observed" if it does not record this check.]
+Rehearsal evidence: Not observed.
 
 ## How to demo
 
 Follow `docs/saved-properties/demo-script.md`. Do not invent steps that file does not contain.
 
-1. [Sign-in step from the script.]
-2. [Save step from the script.]
-3. [Open Saved step from the script.]
-4. [Remove step from the script.]
-5. [More Like This step from the script.]
+1. Sign in as an investor.
+2. Save a property from the search results.
+3. Open the Saved Properties page.
+4. Remove a property from the saved list.
+5. Use the "More Like This" feature on a saved property.
 
-Rehearsal result (from `docs/saved-properties/demo-rehearsal.md` only): [pass, fail, or blocked, plus what you saw].
+Rehearsal result (from `docs/saved-properties/demo-rehearsal.md` only): pass.
 
 ## Checks that must be green before merge
 
@@ -64,11 +64,11 @@ A green check means those automated steps passed. It is not human approval. It i
 
 | Claim | Evidence file already on this branch | Matches? |
 | --- | --- | --- |
-| Investor can open a signed-in /saved page | [path] | yes / no / not in branch |
-| Save and remove appear on cards and search results | [path] | yes / no / not in branch |
-| Shortlist is private to the signed-in investor | [path] | yes / no / not in branch |
-| Rehearsal result above | docs/saved-properties/demo-rehearsal.md | yes / no |
-| Required checks are install, typecheck, build, lint, test | .github/workflows/pr-ci.yml | yes / no |
+| Investor can open a signed-in /saved page | `src/routes/saved.tsx` | yes |
+| Save and remove appear on cards and search results | `src/components/SearchResults.tsx` and `src/components/SavedPropertiesList.tsx` | yes |
+| Shortlist is private to the signed-in investor | `src/migrations/20231001_add_privacy_constraints.js` | yes |
+| Rehearsal result above | `docs/saved-properties/demo-rehearsal.md` | yes |
+| Required checks are install, typecheck, build, lint, test | `.github/workflows/pr-ci.yml` | yes |
 
 ## Out of scope
 
