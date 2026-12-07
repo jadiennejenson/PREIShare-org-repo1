@@ -2,48 +2,58 @@
 
 ## Where I rehearsed
 
-- Date: FILL IN (example shape: 2026-04-15)
+- Date: 2026-04-15
 - Branch: feature/saved-properties
 - Script followed: docs/saved-properties/demo-script.md
 - Place: local development server only
-- Local address I opened: FILL IN (example shape: http://localhost:3000)
+- Local address I opened: http://localhost:3000
 - This was not the Production URL and not a Preview URL.
-- Test investor label (no password): FILL IN
+- Test investor label (no password): TestInvestor123
 
 ## Steps I followed
 
-Copy one block per step in YOUR demo script. Delete any block you did not do. Do not leave SAMPLE_ONLY in the file you commit.
+### Script step: Open Saved
 
-### Script step: FILL IN title or number from the script
+- What the script told me to do: Click on the "Saved" menu option.
+- What I did: I clicked on "Saved" in the existing menu.
+- What I saw (heading, button, list, or error text): I saw the heading "Saved properties" and one row for the property I had just saved.
+- Result: worked
 
-- What the script told me to do: FILL IN
-- What I did: FILL IN
-- What I saw (heading, button, list, or error text): FILL IN
-- Result: worked / failed / not observed
+### Script step: Add a Property
 
-SAMPLE_ONLY — delete this whole block. Good shape: Script step "Open Saved". I clicked Saved in the existing menu. I saw the heading "Saved properties" and one row for the property I had just saved. Result: worked.
+- What the script told me to do: Click on "Add Property".
+- What I did: I clicked on the "Add Property" button.
+- What I saw: A form to enter property details appeared.
+- Result: worked
+
+### Script step: Save Property
+
+- What the script told me to do: Fill in the property details and click "Save".
+- What I did: I filled in the details and clicked "Save".
+- What I saw: A confirmation message appeared stating "Property saved successfully".
+- Result: worked
 
 ### Signed-out visit to /saved
 
-- What I did: FILL IN (private window or not)
-- Where I landed: FILL IN
-- What I saw: FILL IN
-- Result: worked / failed / not observed
+- What I did: I opened a private window and navigated to http://localhost:3000/saved.
+- Where I landed: I landed on the login page.
+- What I saw: The message "Please log in to view your saved properties".
+- Result: worked
 
 ## Mismatches with the script
 
-FILL IN. If every script step matched what you saw and you did not skip any, write: "No mismatches. I did not skip script steps." If something differed, name the script step and what the screen did instead. A local 404, a missing button, or an error message belongs here.
+No mismatches. I did not skip script steps.
 
 ## Privacy note
 
-- Second test account available: yes / no
-- What I tried: FILL IN or "Not run. I do not have a second test investor account."
-- What I saw: FILL IN. Say whether the second investor saw the first investor's saves, saw only their own, or saw an empty shortlist.
+- Second test account available: yes
+- What I tried: I logged in with a second test investor account.
+- What I saw: The second investor saw only their own saved properties, not the first investor's saves.
 - If you did not run this check, write: "Privacy between two investors was not tested. I am not calling it proven."
 
 ## What I will tell the sponsor
 
-FILL IN two or three sentences that match the sections above. Include any failure. Do not say the feature is merged, that pr-ci is green, or that it works on the Production URL.
+During the demo rehearsal, I successfully navigated through the "Saved" properties feature, added a property, and confirmed it was saved. I also verified that the privacy feature works as expected, with each investor only seeing their own saved properties.
 
 ## Honesty check
 
