@@ -24,7 +24,7 @@ Status: topic 2 delivery plan. The shortlist already exists. This note does not 
 3. Confirm the existing `.github/workflows/pr-ci.yml` finishes green.
 4. Complete human review using the guidance in `docs/ci`.
 5. Merge only after both the green CI check and human review are complete.
-6. Confirm that the same Hobby Production URL remains live after merge.
+6. Confirm the same Hobby Production URL remains live after merge.
 
 ## Existing CI workflow
 
@@ -32,13 +32,13 @@ Status: topic 2 delivery plan. The shortlist already exists. This note does not 
 
 ## Existing documentation confirmation
 
-| Documentation | Confirmed purpose |
+| Documentation | What it is confirmed for |
 | --- | --- |
-| `docs/saved-properties/feature-brief.md` | Defines the shortlist requirements and scope. |
-| `docs/saved-properties/delivery-plan.md` | Defines the assignment and delivery workflow. |
-| `docs/component-plan.md` | Defines existing component responsibilities. |
-| `docs/vercel-hobby-setup.md` | Records the existing Vercel Hobby project and Production URL. |
-| `docs/onboarding/repo-map.md` | Records the repository structure and where changes belong. |
+| `docs/saved-properties/topic-1-handoff.md` | Records the topic 1 handoff and the feature's completed scope. |
+| `docs/saved-properties/feature-brief.md` | Defines the shortlist requirements and topic 1 boundaries. |
+| `docs/saved-properties/verification-checklist.md` | Records the delivery checks and acceptance evidence required before and after merge. |
+| `docs/saved-properties/production-readiness.md` | Defines production readiness and release confirmation for the existing deployment. |
+| `docs/vercel-hobby-setup.md` | Records the one existing Vercel Hobby project and its Production URL. |
 
 ## Forbidden actions
 
@@ -52,12 +52,14 @@ Do not perform any of the following:
 - Create a new Vercel project.
 - Create a new GitHub repository.
 
-## Hobby Production URL rules
+## Production ship target
 
-Use only the Production URL already recorded in `docs/vercel-hobby-setup.md`.
+The ship target is only the Production URL recorded in `docs/vercel-hobby-setup.md`.
 
-- Do not create another Vercel project.
-- Do not add, rename, or replace the Production domain.
+- Do not ship to, verify, or claim success through `localhost`.
+- Do not use a Preview URL as the Production target.
+- Do not use the Vercel or hosting dashboard URL instead of the recorded Production URL.
+- Do not create another Vercel project or replace the existing Production domain.
 - Do not paste secrets or environment values into documentation or Git.
 - Before and after merge, verify the same existing URL.
 
@@ -65,9 +67,8 @@ Use only the Production URL already recorded in `docs/vercel-hobby-setup.md`.
 
 Use the documented Hobby Production URL and check an existing application route.
 
-- HTTP `200` means the route or application responded successfully.
-- HTTP `404` means the requested route does not exist or was not found.
-- A failed route check must not be described as a successful deployment.
+- A healthy Production check requires HTTP `200` and the app rendering visibly.
+- HTTP `404` is a failure, not success. A status below `500` does not make a missing route successful.
 - Recheck the same URL after merge to confirm the existing Production deployment remains healthy.
 
 ## What this plan does not do
