@@ -44,20 +44,22 @@ export function DealsList({
   return (
     <section className="dashboard-panel" aria-label="Open deals">
       <h2>Open deals</h2>
-      <ul className="deals-list">
-        {deals.map((deal) => (
-          <li key={deal.id} className="deal-card">
-            <div>
-              <h3>{deal.name}</h3>
-              <p>{deal.location}</p>
-            </div>
-            <p>Min. {formatCurrency(deal.minimumInvestment)}</p>
-            <p className={`status status-${deal.status.replace(/\s+/g, '-').toLowerCase()}`}>
-              {deal.status}
-            </p>
-          </li>
-        ))}
-      </ul>
+      <div className="dash-table-wrap">
+        <ul className="deals-list">
+          {deals.map((deal) => (
+            <li key={deal.id} className="deal-card">
+              <div>
+                <h3>{deal.name}</h3>
+                <p>{deal.location}</p>
+              </div>
+              <p>Min. {formatCurrency(deal.minimumInvestment)}</p>
+              <p className={`status status-${deal.status.replace(/\s+/g, '-').toLowerCase()}`}>
+                {deal.status}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }
