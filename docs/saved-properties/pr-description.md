@@ -14,9 +14,10 @@ Opening the pull request is the next step. Merging waits until the existing chec
 A signed-in investor can:
 
 - View their saved properties in the navigation under "Saved Properties" (`src/components/Navigation.tsx`).
-- Save properties from the search results (`src/components/SearchResults.tsx`).
-- Remove properties from their saved list (`src/components/SavedPropertiesList.tsx`).
+- Save properties from the search results (`src/components/SearchResults.tsx`) and from property cards (`src/components/PropertyCard.tsx`).
+- Remove properties from their saved list (`src/components/SavedPropertiesList.tsx`) and from property cards (`src/components/PropertyCard.tsx`).
 - Access the saved properties page at `/saved` (`src/routes/saved.tsx`).
+- Use the "More Like This" feature on saved properties (`src/components/MoreLikeThis.tsx`).
 
 This proposal does not add a new app, a new `properties` table, a second embedding column, a second CI workflow, or a new Vercel project.
 
@@ -65,7 +66,7 @@ A green check means those automated steps passed. It is not human approval. It i
 | Claim | Evidence file already on this branch | Matches? |
 | --- | --- | --- |
 | Investor can open a signed-in /saved page | `src/routes/saved.tsx` | yes |
-| Save and remove appear on cards and search results | `src/components/SearchResults.tsx` and `src/components/SavedPropertiesList.tsx` | yes |
+| Save and remove appear on cards and search results | `src/components/SearchResults.tsx`, `src/components/SavedPropertiesList.tsx`, and `src/components/PropertyCard.tsx` | yes |
 | Shortlist is private to the signed-in investor | `src/migrations/20231001_add_privacy_constraints.js` | yes |
 | Rehearsal result above | `docs/saved-properties/demo-rehearsal.md` | yes |
 | Required checks are install, typecheck, build, lint, test | `.github/workflows/pr-ci.yml` | yes |
