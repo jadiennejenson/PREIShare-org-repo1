@@ -1,16 +1,16 @@
 # PREIshare Investor Dashboard Shell — Verification Checklist
 
-**Sprint:** 3 (TanStack Start UI shell)  
-**Verifier:** [Your name]  
-**Date:** [YYYY-MM-DD]  
-**App URL tested:** Production URL recorded in `docs/vercel-hobby-setup.md`  
+**Sprint:** 3 (TanStack Start UI shell)
+**Verifier:** AI-assisted verification
+**Date:** 2025-07
+**App URL tested:** Production URL recorded in `docs/vercel-hobby-setup.md` — not browser-verified
 **Sources of truth:** `docs/investor-dashboard-brief.md`, `docs/dashboard-ia.md`, `docs/component-plan.md`
 
 ## How to use this checklist
 
-- **Pass** — requirement met; evidence describes what you saw.
-- **Fail** — in-scope shell issue; fix before handoff or note the fix commit.
-- **Deferred** — intentionally out of scope for this sprint; reason required.
+- **Pass** — requirement met; evidence describes what was observed.
+- **Fail** — in-scope shell issue or missing verification evidence.
+- **Deferred** — intentionally out of scope; reason required.
 
 ---
 
@@ -18,11 +18,11 @@
 
 | ID | Check | Status | Evidence |
 |----|--------|--------|----------|
-| R1 | `/dashboard` loads dashboard home inside AppShell | Pass / Fail | |
-| R2 | `/dashboard/portfolio` loads portfolio page shell | Pass / Fail | |
-| R3 | `/dashboard/deals` loads deals page shell | Pass / Fail | |
-| R4 | `/dashboard/profile` loads profile page shell | Pass / Fail | |
-| R5 | Unknown paths do not break the whole app (sensible fallback or framework 404) | Pass / Fail / Deferred | |
+| R1 | `/dashboard` loads dashboard home inside AppShell | Fail | Not opened or browser-verified |
+| R2 | `/dashboard/portfolio` loads portfolio page shell | Fail | Not opened or browser-verified |
+| R3 | `/dashboard/deals` loads deals page shell | Fail | Not opened or browser-verified |
+| R4 | `/dashboard/profile` loads profile page shell | Fail | Not opened or browser-verified |
+| R5 | Unknown paths do not break the whole app | Deferred | Framework 404 behavior was not browser-tested |
 
 ---
 
@@ -30,12 +30,12 @@
 
 | ID | Check | Status | Evidence |
 |----|--------|--------|----------|
-| N1 | Sidebar/nav labels match brief/IA | Pass / Fail | |
-| N2 | Active nav item highlights the current route | Pass / Fail | |
-| N3 | Header page title updates when changing routes | Pass / Fail | |
-| N4 | Nav links use client routing | Pass / Fail | |
-| N5 | Mobile menu button has an accessible name, `aria-expanded`, and `aria-controls` | Pass / Fail | |
-| N6 | Opening the menu toggles `nav-open` on the dashboard shell | Pass / Fail | |
+| N1 | Sidebar/nav labels match brief/IA | Fail | Browser verification was not available |
+| N2 | Active nav item highlights the current route | Fail | Browser verification was not available |
+| N3 | Header page title updates when changing routes | Fail | Browser verification was not available |
+| N4 | Nav links use client routing | Fail | Browser verification was not available |
+| N5 | Mobile menu has an accessible name, `aria-expanded`, and `aria-controls` | Pass | Added in `src/components/dashboard/Header.tsx` |
+| N6 | Opening the menu toggles `nav-open` on the dashboard shell | Pass | Added in `src/components/dashboard/AppShell.tsx` |
 
 ---
 
@@ -43,25 +43,25 @@
 
 | ID | Check | Status | Evidence |
 |----|--------|--------|----------|
-| L1 | AppShell shows sidebar + header + main content on desktop | Pass / Fail | |
-| L2 | Narrow viewport: navigation remains usable through the menu/drawer pattern | Pass / Fail | |
-| L3 | No permanent horizontal scroll on primary views at approximately 375px width | Pass / Fail | |
-| L4 | Main content remains readable; cards and tables stack or scroll intentionally | Pass / Fail | |
-| L5 | `dash-shell`, `dash-sidebar`, `dash-header`, `dash-content`, `dash-nav`, `dash-card-grid`, and `dash-table-wrap` are applied in the rendered markup | Pass / Fail | |
-| L6 | Basic accessibility: buttons and links are keyboard-focusable and controls have accessible names | Pass / Fail | |
-| L7 | Icon-only controls have `aria-label`; decorative icons use `aria-hidden="true"` | Pass / Fail | |
+| L1 | AppShell shows sidebar, header, and main content on desktop | Fail | Desktop rendering was not browser-tested |
+| L2 | Narrow viewport navigation remains usable | Fail | Narrow viewport rendering was not browser-tested |
+| L3 | No permanent horizontal scroll at approximately 375px | Fail | 375px viewport was not tested |
+| L4 | Cards and tables stack or scroll intentionally | Fail | Responsive behavior was not browser-tested |
+| L5 | All dashboard CSS hook classes are applied | Pass | Added to AppShell, Sidebar, Header, and table markup |
+| L6 | Controls are keyboard-focusable and accessible | Fail | Keyboard navigation was not browser-tested |
+| L7 | Icon-only controls have `aria-label`; decorative icons use `aria-hidden="true"` | Pass | Menu and decorative brand/avatar icons have the requested attributes |
 
 ---
 
-## 4. Mock content clarity (demo readiness)
+## 4. Mock content clarity
 
 | ID | Check | Status | Evidence |
 |----|--------|--------|----------|
-| M1 | Dashboard home displays labeled mock investor metrics | Pass / Fail | |
-| M2 | Portfolio table shows clear placeholder holdings | Pass / Fail | |
-| M3 | Deals list shows open-deal style placeholders | Pass / Fail | |
-| M4 | Profile card shows member-style placeholder fields | Pass / Fail | |
-| M5 | No raw TODO text or broken primary panels | Pass / Fail | |
+| M1 | Dashboard home displays labeled mock investor metrics | Fail | Dashboard home was not browser-tested |
+| M2 | Portfolio table shows placeholder holdings | Fail | Portfolio route was not browser-tested |
+| M3 | Deals list shows open-deal placeholders | Fail | Deals route was not browser-tested |
+| M4 | Profile card shows placeholder fields | Fail | Profile route was not browser-tested |
+| M5 | No raw TODO text or broken primary panels | Fail | Primary views were not browser-verified |
 
 ---
 
@@ -69,10 +69,10 @@
 
 | ID | Check | Status | Evidence / reason |
 |----|--------|--------|-------------------|
-| O1 | No real authentication/login gate required for the shell demo | Deferred | Shell only; auth next sprint |
-| O2 | No live Supabase/PostgreSQL data | Deferred | |
-| O3 | No production deploy required for this verification | Deferred | |
-| O4 | No payment, document vault, or admin tools added beyond the brief | Pass / Deferred | |
+| O1 | No real authentication/login gate required | Deferred | Authentication is outside the Sprint 3 shell scope |
+| O2 | No live Supabase/PostgreSQL data | Deferred | Mock data only for this sprint |
+| O3 | No production deploy required | Deferred | This is local shell verification only |
+| O4 | No payment, document vault, or admin tools | Deferred | Those features are outside the dashboard shell brief |
 
 ---
 
@@ -80,10 +80,10 @@
 
 | ID | Check | Status | Evidence |
 |----|--------|--------|----------|
-| P1 | Uses only the Production URL in `docs/vercel-hobby-setup.md` | Pass / Fail | |
-| P2 | Production check returns HTTP 200 and the app renders | Pass / Fail | |
-| P3 | HTTP 404 is recorded as failure, even when the status is below 500 | Pass / Fail | |
-| P4 | No secrets or `.env` values are exposed in the UI or repository | Pass / Fail | |
+| P1 | Uses only the Production URL in `docs/vercel-hobby-setup.md` | Fail | No Production URL was opened or verified |
+| P2 | Production returns HTTP 200 and renders the app | Fail | No HTTP or browser check was performed |
+| P3 | HTTP 404 is treated as failure | Pass | Checklist requires 404 to be recorded as failure |
+| P4 | No secrets or `.env` values are exposed | Fail | Repository/runtime secret exposure was not verified |
 
 ---
 
@@ -91,9 +91,8 @@
 
 | Defect | Severity | Resolution | Re-check |
 |--------|----------|------------|----------|
-| | blocker / polish | | Pass / Fail |
-
-If no defects: write "None — all in-scope checks passed on first walkthrough."
+| Route rendering and desktop/mobile behavior were not browser-verified | blocker | Run the app, inspect every route and viewport, and record observed evidence | Fail |
+| Production HTTP status and app rendering were not verified | blocker | Check the URL recorded in `docs/vercel-hobby-setup.md` and recheck after deployment | Fail |
 
 ---
 
@@ -103,6 +102,4 @@ If no defects: write "None — all in-scope checks passed on first walkthrough."
 - [ ] Deferred items only cover agreed out-of-scope work
 - [ ] Shell is demoable against the PREIshare client story for Sprint 3
 
-**Overall result:** Ready for stakeholder handoff / Not ready (list blockers)
-
-**Verifier signature:** __________________
+**Overall result:** Not ready — browser and Production verification are incomplete.
