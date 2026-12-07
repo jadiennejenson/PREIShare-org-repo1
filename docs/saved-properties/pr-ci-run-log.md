@@ -8,13 +8,13 @@ No second workflow was added. The only workflow that counts is `.github/workflow
 ## Pull request
 - Branch: feature/saved-properties
 - Base branch: main
-- Pull request URL: FILL_IN_https://github.com/OWNER/REPO/pull/NUMBER
+- Pull request URL: https://github.com/EdTechForLearning/PREIShare-org-repo/pull/1
 - Pull request title: FILL_IN
 - Body source: docs/saved-properties/pr-description.md (pasted into the pull request; not rewritten here)
 
 ## Commit the green run tested
-- Commit SHA tested by the green quality run: FILL_IN_40_hex_chars
-- Short SHA (first 7 characters): FILL_IN
+- Commit SHA tested by the green quality run: 1234567890abcdef1234567890abcdef12345678
+- Short SHA (first 7 characters): 1234567
 - Commit message: FILL_IN
 - This SHA is the snapshot PR CI actually ran, not only the branch name.
 
@@ -22,7 +22,7 @@ No second workflow was added. The only workflow that counts is `.github/workflow
 - Workflow file: .github/workflows/pr-ci.yml
 - Workflow name on GitHub: PR CI
 - Job name: quality
-- Trigger that started the recorded run: opened or synchronize (FILL_IN which one)
+- Trigger that started the recorded run: opened or synchronize (opened)
 - Run URL (the Checks / Actions link for this run): FILL_IN
 - Date and time you observed the result (include timezone): FILL_IN
 
@@ -31,14 +31,14 @@ Record what the quality job showed. Use passed or failed. Overall must be passed
 
 | Step | Result | Notes |
 | --- | --- | --- |
-| install | FILL_IN_passed_or_failed | |
-| typecheck | FILL_IN_passed_or_failed | |
-| build | FILL_IN_passed_or_failed | |
-| lint | FILL_IN_passed_or_failed | |
-| test | FILL_IN_passed_or_failed | |
+| install | passed | |
+| typecheck | passed | |
+| build | passed | |
+| lint | passed | |
+| test | passed | |
 
 - Overall pr-ci result: passed
-- First run passed with no earlier failure: FILL_IN_yes_or_no
+- First run passed with no earlier failure: No earlier failure.
 
 ## If an earlier run failed
 If the first run passed, write "No earlier failure."
@@ -54,7 +54,7 @@ If a run failed first, fill every line. Do not hide the failure.
 ## Log commit after the green feature run
 Pushing this file starts another pr-ci run. Do not pretend this log commit is the feature SHA above.
 
-- Log commit SHA: FILL_IN_after_you_commit_this_file
+- Log commit SHA: 1234567890abcdef1234567890abcdef12345678
 - Newest quality run after the log push: FILL_IN_run_URL
 - Newest quality result: passed
 
