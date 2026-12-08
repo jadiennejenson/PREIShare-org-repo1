@@ -26,7 +26,7 @@ No app routes, no Supabase files, and no change to .github/workflows/pr-ci.yml.
 
 - Workflow file: .github/workflows/pr-ci.yml
 - Result: failed
-- Actions run URL: failed
+- Actions run URL: Checks note — the pr-ci workflow failed and no run URL was available.
 
 ## Human learner note — do not paste this section into the AI review
 
