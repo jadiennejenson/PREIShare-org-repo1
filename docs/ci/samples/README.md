@@ -25,8 +25,8 @@ No app routes, no Supabase files, and no change to .github/workflows/pr-ci.yml.
 ## CI record
 
 - Workflow file: .github/workflows/pr-ci.yml
-- Result: passed
-- Actions run URL: passed
+- Result: failed
+- Actions run URL: failed
 
 ## Human learner note — do not paste this section into the AI review
 
