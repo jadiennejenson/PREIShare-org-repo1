@@ -10,9 +10,9 @@ Status: notes only. The shortlist is not live on Production until topic 2 merges
 
 ## Stable Production URL
 
-- Production URL: `<paste the URL from docs/vercel-hobby-setup.md, or write “see docs/vercel-hobby-setup.md”>`
+- Production URL: see `docs/vercel-hobby-setup.md`.
 - Use this stable Production URL for later checks. Do not use localhost, a Vercel dashboard URL, or a Preview URL (an address that includes a branch name or a long git hash).
-- What I saw when I opened that URL today: `<app rendered / 404 on every route / not checked>`.
+- What I saw when I opened that URL today: not checked.
 
 ## What “healthy Production” means
 
@@ -30,7 +30,7 @@ If that adapter is missing, the build can still succeed and every route can 404.
 
 - Feature name: Saved Properties shortlist (see `docs/saved-properties/feature-brief.md`).
 - Repo checks already recorded: `docs/saved-properties/verification-checklist.md`.
-- Current branch: `<output of git branch --show-current>`.
+- Current branch: `pr/jadiennejenson/2`.
 - This branch is not what Production serves. Topic 2 must open a pull request, wait for a green `pr-ci` check, and get a human review before anyone merges to `main`.
 - A healthy Production URL today does **not** mean `/saved` is live.
 
