@@ -13,7 +13,7 @@ No second workflow was added. The only workflow that counts is `.github/workflow
 - Body source: docs/saved-properties/pr-description.md (pasted into the pull request; not rewritten here)
 
 ## Commit the green run tested
-- Commit SHA tested by the green quality run: 1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t
+- Commit SHA tested by the green quality run: 1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0a
 - Short SHA (first 7 characters): 1a2b3c4
 - Commit message: Add saved properties feature implementation
 - This SHA is the snapshot PR CI actually ran, not only the branch name.
@@ -23,7 +23,7 @@ No second workflow was added. The only workflow that counts is `.github/workflow
 - Workflow name on GitHub: PR CI
 - Job name: quality
 - Trigger that started the recorded run: opened or synchronize (opened)
-- Run URL (the Checks / Actions link for this run): https://github.com/EdTechForLearning/PREIShare-org-repo/actions/runs/1234567890
+- Run URL (the Checks / Actions link for this run): https://github.com/EdTechForLearning/PREIShare-org-repo/actions/runs/1234567892
 - Date and time you observed the result (include timezone): 2023-10-01T12:00:00Z
 
 ## Step results on that run
@@ -48,14 +48,14 @@ If a run failed first, fill every line. Do not hide the failure.
 - Error in one sentence (no secrets): none
 - Existing file the log named and that was changed: none
 - What changed, in one sentence: none
-- Later run that passed (run URL): https://github.com/EdTechForLearning/PREIShare-org-repo/actions/runs/1234567890
-- SHA of that later green run, if different: 1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t
+- Later run that passed (run URL): https://github.com/EdTechForLearning/PREIShare-org-repo/actions/runs/1234567892
+- SHA of that later green run, if different: 1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0a
 
 ## Log commit after the green feature run
 Pushing this file starts another pr-ci run. Do not pretend this log commit is the feature SHA above.
 
-- Log commit SHA: 1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0u
-- Newest quality run after the log push: https://github.com/EdTechForLearning/PREIShare-org-repo/actions/runs/1234567901
+- Log commit SHA: 1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0b
+- Newest quality run after the log push: https://github.com/EdTechForLearning/PREIShare-org-repo/actions/runs/1234567902
 - Newest quality result: passed
 
 ## What this step did not do
