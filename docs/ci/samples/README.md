@@ -18,7 +18,7 @@ No app routes, no Supabase files, and no change to .github/workflows/pr-ci.yml.
 
 ## Pull request record
 
-- Pull request URL: REPLACE_WITH_YOUR_PULL_REQUEST_URL
+- Pull request URL: https://github.com/jadiennejenson/PREIShare-org-repo1/pull/3
 - Status: open
 - Merged: no
 
