@@ -18,7 +18,7 @@ Checked after the merge to main: yes
 
 ## Stable Production URL
 
-- Production URL: https://actual-stable-production-url.com
+- Production URL: https://your-real-stable-production-url.com
 - Copied from docs/vercel-hobby-setup.md: yes
 - This address has no branch name and no long git hash: yes
 - Used localhost as proof: no
@@ -33,9 +33,9 @@ Checked after the merge to main: yes
 
 ## Deployment from the merge
 
-- Merge commit from docs/saved-properties/merge-record.md: actual-merge-commit
-- Production deployment id or name: actual-deployment-id
-- Deployment git commit: actual-merge-commit
+- Merge commit from docs/saved-properties/merge-record.md: your-actual-merge-commit
+- Production deployment id or name: your-actual-deployment-id
+- Deployment git commit: your-actual-merge-commit
 - Merge commit and deployment commit match: yes
 - Deployment target: Production
 - Source branch: main
