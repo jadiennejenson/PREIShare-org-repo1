@@ -29,8 +29,8 @@ Writing this file does not turn a rule on. A rule that did not save is not enfor
 - Base branch: main
 - Result on the latest commit before I clicked Merge: green
 - Run id or run URL from GitHub, compared with docs/saved-properties/pr-ci-run-log.md: https://github.com/EdTechForLearning/PREIShare-org-repo/actions/runs/123456789
-- Commit id that the green check covered: none; no commit ID is recorded in the supplied run or human-review record
-- I merged while pr-ci was red or not run: no
+- Commit id that the green check covered: not recorded in the available human-review and run-log references
+- I merged while pr-ci was red or not run: no; no merge was performed
 
 ## Gate 2 — human review
 
@@ -43,12 +43,12 @@ Writing this file does not turn a rule on. A rule that did not save is not enfor
 
 - Both gates passed: yes
 - I clicked Merge: no
-- If I did not merge, the gate that failed and why I stopped: no gate failed; merge was stopped because GitHub branch protection was not saved or verified and no merge was recorded in the human review
+- If I did not merge, the gate that failed and why I stopped: no gate failed; the merge was not performed because the branch-protection status was not saved or verified
 - Merge method GitHub showed: not merged
 - Merge commit id GitHub showed after merge: not merged
 - If squash or rebase created a different id than the commit pr-ci checked, both ids: not applicable; not merged
 - Date and time merged: not merged
-- How this receipt reached the repo: not applicable; it did not reach main because no merge occurred
+- How this receipt reached the repo: not applicable; no merge occurred
 
 ## What this step did not do
 
