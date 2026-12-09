@@ -18,7 +18,7 @@ Checked after the merge to main: yes
 
 ## Stable Production URL
 
-- Production URL: https://actual-stable-production-url.com
+- Production URL: https://prei-share-org-repo1.vercel.app/
 - Copied from docs/vercel-hobby-setup.md: yes
 - This address has no branch name and no long git hash: yes
 - Used localhost as proof: no
