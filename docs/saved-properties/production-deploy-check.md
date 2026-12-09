@@ -32,6 +32,11 @@ Checked after the merge to main: yes
 - Why: only the stable Production URL is the sponsor's site.
 
 ## Deployment from the merge
+
+- Merge commit from docs/saved-properties/merge-record.md: not provided
+- Production deployment id or name: not provided
+- Deployment git commit: 11d5960a326750d5838078e36cf38b85af677262
+- Merge commit and deployment commit match: not confirmed
 - Deployment target: Production
 - Source branch: main
 - This deployment is a Preview deployment: no
