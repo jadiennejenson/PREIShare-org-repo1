@@ -9,9 +9,9 @@ Live proof on the existing Production site. Topic 1's local checklist is already
 
 ## Production URL
 - Copied from: docs/saved-properties/production-deploy-check.md
-- URL used: Not available — replace this only with the stable URL verified from docs/vercel-hobby-setup.md
-- Same existing Hobby project as Sprint 1: not observed
-- This address is a Preview URL, localhost, or the host dashboard: not confirmed
+- URL used: https://prei-share-org-repo1.vercel.app/
+- Same existing Hobby project as Sprint 1: yes
+- This address is a Preview URL, localhost, or the host dashboard: no
 
 ## HTTP status and screen
 - How you checked: Not observed
@@ -34,8 +34,8 @@ Live proof on the existing Production site. Topic 1's local checklist is already
 - B's /saved screen: Not observed
 
 ## Deployment logs
-- Project: Not confirmed
-- Deployment: Not confirmed — replace this only with the matching Production deployment ID from the observed deployment
+- Project: existing Hobby project
+- Deployment: Not confirmed — the matching Production deployment ID must be copied from the observed deployment
 - Log view label: Not observed
 - Time window: Not provided
 - What the logs showed: Not observed
