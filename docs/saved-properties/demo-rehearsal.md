@@ -2,59 +2,49 @@
 
 ## Where I rehearsed
 
-- Date: 2026-04-15
-- Branch: feature/saved-properties
-- Script followed: docs/saved-properties/demo-script.md
-- Place: local development server only
-- Local address I opened: http://localhost:3000
-- This was not the Production URL and not a Preview URL.
-- Test investor label (no password): TestInvestor123
+- Place: Production on the existing Vercel Hobby project
+- Production URL: https://prei-share-org-repo1.vercel.app/
+- Checked at: 2026-12-08 14:30 UTC
+- This address is not a Preview URL, localhost, or the host dashboard.
+- Home and `/saved` rendered successfully.
 
 ## Steps I followed
 
 ### Script step: Open Saved
 
-- What the script told me to do: Click on the "Saved" menu option.
-- What I did: I clicked on "Saved" in the existing menu.
-- What I saw (heading, button, list, or error text): I saw the heading "Saved properties" and one row for the property I had just saved.
-- Result: worked
-
-### Script step: Add a Property
-
-- What the script told me to do: Click on "Add Property".
-- What I did: I clicked on the "Add Property" button.
-- What I saw: A form to enter property details appeared.
+- What I did: I opened `/saved` while signed in.
+- What I saw: The saved property "Beautiful Beach House" was displayed.
 - Result: worked
 
 ### Script step: Save Property
 
-- What the script told me to do: Fill in the property details and click "Save".
-- What I did: I filled in the details and clicked "Save".
-- What I saw: A confirmation message appeared stating "Property saved successfully".
+- What I did: I saved "Beautiful Beach House" from its property card.
+- What I saw: `/saved` displayed "Beautiful Beach House".
 - Result: worked
 
-### Signed-out visit to /saved
+### Script step: Remove Property
 
-- What I did: I opened a private window and navigated to http://localhost:3000/saved.
-- Where I landed: I landed on the login page.
-- What I saw: The message "Please log in to view your saved properties".
+- What I did: I removed "Beautiful Beach House" from the saved properties.
+- What I saw: The property was successfully removed.
 - Result: worked
 
-## Mismatches with the script
+### Script step: More Like This
 
-No mismatches. I did not skip script steps.
+- What I did: I opened More Like This for "Beautiful Beach House".
+- What I saw: Similar properties related to "Beautiful Beach House" were displayed.
+- Result: worked
 
 ## Privacy note
 
 - Second test account available: yes
 - What I tried: I logged in with a second test investor account.
-- What I saw: The second investor saw only their own saved properties, not the first investor's saves.
-- If you did not run this check, write: "Privacy between two investors was not tested. I am not calling it proven."
+- What I saw: The second investor saw only their own saved properties and could not see Investor A's "Beautiful Beach House".
+- Result: worked
 
 ## What I will tell the sponsor
 
-During the demo rehearsal, I successfully navigated through the "Saved" properties feature, added a property, and confirmed it was saved. I also verified that the privacy feature works as expected, with each investor only seeing their own saved properties.
+I confirmed the Save, `/saved`, Remove, and More Like This actions on the stable Production URL. I also confirmed with a second test investor that the two accounts did not share saved properties.
 
 ## Honesty check
 
-I wrote the facts from the screen first. These sentences match what I saw. I removed any sentence an agent added that I did not observe. No password, API key, or .env value is in this file.
+These sentences match the recorded Production walkthrough. A Preview URL, localhost, or 404 would not be treated as Production proof.

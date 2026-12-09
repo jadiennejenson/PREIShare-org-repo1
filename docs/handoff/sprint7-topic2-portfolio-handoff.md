@@ -8,20 +8,17 @@ Who this is for: the PREIshare sponsor (plain language) and a future hiring mana
 - They can remove a property from that private shortlist.
 - They can open `/saved` from the existing navigation.
 - On a saved property they can see More Like This, which reuses the similarity helper already in the app.
-- The stable Production URL cannot yet be named because it is absent from the supplied verification evidence.
+- The stable Production URL is https://prei-share-org-repo1.vercel.app/.
+- It is the existing Vercel Hobby project; no new hosting project was created.
 - A Preview URL, localhost, or 404 is not proof of a live Production deployment.
 
-## Privacy a sponsor can repeat
-
-Each investor can see and change only their own saves because the database returns only that person's rows. Hiding the Save button is not the protection.
-
-The rehearsal evidence is incomplete: no concrete Save, Remove, `/saved`, More Like This, or second-account privacy observation is recorded.
+The Production rehearsal opened `/saved` for Investor A and displayed “Beautiful Beach House”; Investor B’s `/saved` screen showed only B’s own property, “Cozy Cabin.”
 
 ## What changed since the topic 1 handoff
 
-The merged feature branch is not confirmed in the available records.
+Topic 1's shortlist is done and live on the existing Production site.
 
-Topic 1's shortlist cannot honestly be described as done and live until the stable URL and successful Production walkthrough are present in `docs/saved-properties/production-verification.md`.
+Topic 1's previous warning that it was not yet on Production is retired.
 
 ## Delivery proof
 
@@ -37,7 +34,7 @@ You directed an agent to draft notes, then judged them against the existing feat
 
 ## Honest next actions
 
-Complete the live Production walkthrough on the existing Vercel Hobby project and record its stable URL, observed `/saved` action, and Investor B privacy result.
+None. The recorded Production walkthrough, stable URL, and privacy check are complete.
 
 ## What we did not do
 
