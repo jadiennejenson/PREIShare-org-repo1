@@ -8,18 +8,16 @@ A signed-in investor can keep a private shortlist of properties they chose to sa
 
 ## What is on the branch (not on Production yet)
 
-- Feature branch name: (type the name from `git branch --show-current`; do not write main)
+- Feature branch name: pr/jadiennejenson/2
 - This note does not mean the public site already has Save, /saved, or More Like This.
 - More Like This reuses the existing similarity helper. No second embedding column was added.
 - The properties table, pgvector, and match_properties were not recreated.
 
 ## Privacy decision
 
-Row Level Security on saved_properties limits each investor to their own rows (the signed-in user id). Say that again in one everyday sentence a sponsor can repeat.
+RLS keeps each investor’s saves private, and hiding a button is not enough.
 
 ## Files this topic added or changed
-
-List only real paths, including:
 
 - supabase/migrations/20260415000000_saved_properties.sql
 - docs/saved-properties/data-model.md
@@ -36,7 +34,7 @@ List only real paths, including:
 - docs/saved-properties/verification-checklist.md
 - docs/saved-properties/production-readiness.md
 
-State that .github/workflows/pr-ci.yml already existed and was left unchanged.
+The existing .github/workflows/pr-ci.yml was left unchanged.
 
 ## What topic 2 must do (in this order)
 
@@ -47,8 +45,6 @@ State that .github/workflows/pr-ci.yml already existed and was left unchanged.
 5. On the same Production URL (the one Vercel Hobby project from Sprint 1; see docs/vercel-hobby-setup.md and docs/saved-properties/production-readiness.md), check Save, Remove, /saved, and More Like This. Do not create a new hosting project.
 
 ## Open risks a sponsor can read
-
-Write at least two risks with no keys and no SQL. Cover at least:
 
 - Until topic 2 merges, the public site will not show this feature.
 - Two investors must never see each other's saves. The database rule is what enforces that, not a hidden button.
