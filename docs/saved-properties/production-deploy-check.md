@@ -34,7 +34,7 @@ Checked after the merge to main: yes
 ## Deployment from the merge
 
 - Merge commit from docs/saved-properties/merge-record.md:11d5960a326750d5838078e36cf38b85af677262
-- Production deployment id or name:
+- Production deployment id or name: prei-share-org-repo1-jv38.vercel.app
 - Deployment git commit: 11d5960a326750d5838078e36cf38b85af677262
 - Merge commit and deployment commit match: yes
 - Deployment target: Production
@@ -48,7 +48,7 @@ Checked after the merge to main: yes
 - What rendered in the browser: PREIshare app homepage
 - Saw the PREIshare app (not a host 404 / NOT_FOUND page): yes
 - 404 or NOT_FOUND on the first check: no
-- If a 404 happened: I investigated the existing project, including the TanStack Start server adapter (Nitro in vite.config.ts, or the equivalent adapter this app already uses). I did not create a new Vercel project. I did not set outputDirectory to dist. Status after that fix: 200.
+- If a 404 happened: Not applicable. The first check was HTTP 200 and the PREIshare app rendered.
 - If no 404 happened: not applicable. First check was HTTP 200 and the app rendered. I did not create a new project and did not set outputDirectory to dist.
 - A build log that says Ready does not override a live 404: acknowledged
 
