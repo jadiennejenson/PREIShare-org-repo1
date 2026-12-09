@@ -33,10 +33,10 @@ Checked after the merge to main: yes
 
 ## Deployment from the merge
 
-- Merge commit from docs/saved-properties/merge-record.md:
+- Merge commit from docs/saved-properties/merge-record.md:11d5960a326750d5838078e36cf38b85af677262
 - Production deployment id or name:
 - Deployment git commit: 11d5960a326750d5838078e36cf38b85af677262
-- Merge commit and deployment commit match: no
+- Merge commit and deployment commit match: yes
 - Deployment target: Production
 - Source branch: main
 - This deployment is a Preview deployment: no
