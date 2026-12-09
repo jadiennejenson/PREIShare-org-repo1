@@ -48,3 +48,9 @@ No new app. No recreated properties table. No second embedding column. No second
 - docs/saved-properties/merge-record.md
 - docs/saved-properties/env-var-verification.md
 - docs/saved-properties/production-verification.md
+
+## Privacy a sponsor can repeat
+
+Each investor can see and change only their own saves because the database returns only that person's rows. Hiding the Save button is not the protection.
+
+In the rehearsal, Investor A saw "Beautiful Beach House" on `/saved`, while Investor B saw only B's own property, "Cozy Cabin."
