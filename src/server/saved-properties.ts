@@ -13,11 +13,12 @@
  */
 import { createServerFn } from '@tanstack/react-start'
 import type { SavedProperty } from '../types'
+import { createServerSupabaseClient } from '../lib/supabase/server'
+
 // MATCH the existing server helper. Examples already in this app:
 //   src/lib/supabase/server.ts
 //   src/lib/supabase.server.ts
 // Never import the browser client here.
-import { getSupabaseServerClient } from '../lib/supabase/server'
 
 export function savedRowBelongsToUser(
   rowUserId: string | null | undefined,
@@ -28,20 +29,20 @@ export function savedRowBelongsToUser(
   return rowUserId === sessionUserId
 }
 
-type SavedRow = {
+type SavedPropertyRow = {
   id: string
   user_id: string
   property_id: string
   created_at: string
 }
 
-function toSavedProperty(row: SavedRow): SavedProperty {
-  // Rename these fields if your SavedProperty type uses different names.
+function toSavedProperty(row: SavedPropertyRow): SavedProperty {
   return {
     id: row.id,
-    userId: row.user_id,
-    propertyId: row.property_id,
-    createdAt: row.created_at,
+    user_id: row.user_id,
+    property_id: row.property_id,
+    created_at: row.created_at,
+    listing: row.listing,
   }
 }
 
@@ -58,10 +59,10 @@ export type RemoveSavedResult =
   | { ok: false; error: string }
 
 async function sessionUserId(): Promise<
-  { ok: true; userId: string; supabase: ReturnType<typeof getSupabaseServerClient> }
+  { ok: true; userId: string; supabase: ReturnType<typeof createServerSupabaseClient> }
   | { ok: false; error: string }
 > {
-  const supabase = getSupabaseServerClient()
+  const supabase = createServerSupabaseClient()
   const { data, error } = await supabase.auth.getUser()
   if (error || !data.user?.id) {
     return { ok: false, error: 'Sign in required.' }
