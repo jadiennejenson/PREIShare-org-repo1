@@ -8,7 +8,7 @@ Who this is for: the PREIshare sponsor (plain language) and a future hiring mana
 - They can remove a property from that private shortlist.
 - They can open `/saved` from the existing navigation.
 - On a saved property they can see More Like This, which reuses the similarity helper already in the app.
-- The stable Production URL is not recorded in the available verification evidence and cannot be named as proof.
+- The stable Production URL cannot yet be named because it is absent from the supplied verification evidence.
 - A Preview URL, localhost, or 404 is not proof of a live Production deployment.
 
 ## Privacy a sponsor can repeat
