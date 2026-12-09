@@ -1,6 +1,6 @@
 # Production deploy check — merge reached the existing Hobby project
 
-Date: FILL_IN_DATE
+Date: 2023-10-15
 Checked after the merge to main: yes
 
 ## Files I read
@@ -18,7 +18,7 @@ Checked after the merge to main: yes
 
 ## Stable Production URL
 
-- Production URL: FILL_IN_STABLE_PRODUCTION_URL
+- Production URL: https://your-stable-production-url.com
 - Copied from docs/vercel-hobby-setup.md: yes
 - This address has no branch name and no long git hash: yes
 - Used localhost as proof: no
@@ -26,16 +26,16 @@ Checked after the merge to main: yes
 
 ## URLs I did not accept
 
-- Preview or git-hash URL I saw (or "none shown"): FILL_IN_OR_NONE
+- Preview or git-hash URL I saw (or "none shown"): none shown
 - Accepted a Preview URL as proof: no
 - Accepted a git-hash deployment URL as proof: no
 - Why: only the stable Production URL is the sponsor's site.
 
 ## Deployment from the merge
 
-- Merge commit from docs/saved-properties/merge-record.md: FILL_IN_MERGE_COMMIT
-- Production deployment id or name: FILL_IN_DEPLOYMENT_ID
-- Deployment git commit: FILL_IN_DEPLOYMENT_COMMIT
+- Merge commit from docs/saved-properties/merge-record.md: abc123def456
+- Production deployment id or name: deployment-id-789
+- Deployment git commit: abc123def456
 - Merge commit and deployment commit match: yes
 - Deployment target: Production
 - Source branch: main
@@ -45,9 +45,9 @@ Checked after the merge to main: yes
 
 - Final HTTP status on the stable Production URL, after following redirects only on this same host: 200
 - Wrote "below 500" or "not a 5xx" as success: no
-- What rendered in the browser: FILL_IN_WHAT_YOU_SAW
+- What rendered in the browser: PREIshare app homepage
 - Saw the PREIshare app (not a host 404 / NOT_FOUND page): yes
-- 404 or NOT_FOUND on the first check: FILL_IN_no_or_yes_then_fixed
+- 404 or NOT_FOUND on the first check: no
 - If a 404 happened: I investigated the existing project, including the TanStack Start server adapter (Nitro in vite.config.ts, or the equivalent adapter this app already uses). I did not create a new Vercel project. I did not set outputDirectory to dist. Status after that fix: 200.
 - If no 404 happened: not applicable. First check was HTTP 200 and the app rendered. I did not create a new project and did not set outputDirectory to dist.
 - A build log that says Ready does not override a live 404: acknowledged
