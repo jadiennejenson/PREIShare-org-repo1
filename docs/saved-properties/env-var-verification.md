@@ -16,12 +16,12 @@ No new Vercel project was created. No new Supabase project was created.
 
 | Name | In .env.example | In docs/setup/supabase-env-checklist.md | In docs/env-var-checklist.md | On existing Vercel Production | Ship count |
 | --- | --- | --- | --- | --- | --- |
-| VITE_SUPABASE_URL | yes | FILL: yes or no | FILL: yes or no | FILL: present or missing | FILL: present only if set for Production, not Preview-only |
-| VITE_SUPABASE_ANON_KEY | yes | FILL: yes or no | FILL: yes or no | FILL: present or missing | FILL |
-| SUPABASE_URL | yes | FILL: yes or no | FILL: yes or no | FILL: present or missing | FILL |
-| SUPABASE_SERVICE_ROLE_KEY | yes | FILL: yes or no | FILL: yes or no | FILL: present or missing | FILL |
+| VITE_SUPABASE_URL | yes | yes | yes | missing | 0 |
+| VITE_SUPABASE_ANON_KEY | yes | yes | yes | missing | 0 |
+| SUPABASE_URL | yes | yes | yes | missing | 0 |
+| SUPABASE_SERVICE_ROLE_KEY | yes | yes | yes | missing | 0 |
 
-Extra names from the checklists, if any (names only): FILL or "none".
+Extra names from the checklists, if any (names only): none.
 
 Values copied into this file: none.
 
@@ -36,7 +36,7 @@ One plain sentence per name. No values.
 
 ## Agent correction log
 
-- Agent invented a secret value or example key: FILL: no, or "yes — removed before commit"
-- Agent suggested a new Vercel or Supabase project: FILL: no, or "yes — rejected; stayed on the project in production-deploy-check.md"
-- Preview-only names treated as missing for Production: FILL
+- Agent invented a secret value or example key: no
+- Agent suggested a new Vercel or Supabase project: no
+- Preview-only names treated as missing for Production: no
 - Service role key kept without a VITE_ prefix: yes
