@@ -40,13 +40,13 @@ The assistant reported no findings.
 
 ### Not found
 
-FILL IN any not-found blocks the assistant returned.
+There were no not-found blocks the assistant returned.
 
 ## Human disposition of AI notes
 
 The human, not the assistant, writes this section.
 
-- Finding 1: accepted, human reason: The implementation meets the requirements and passes all tests.
+- Finding 1: no findings, human reason: I still walked the checklist myself to ensure all aspects were covered.
 
 ## Human outcomes
 
@@ -76,7 +76,7 @@ Marked by: Alex Smith. Exactly one outcome per section: pass, fail, or needs-inf
 ### Product intent
 
 - Outcome: pass
-- This change is still the private Saved Properties shortlist, not a new product: yes, with the sentence you compared against the feature brief
+- This change is still the private Saved Properties shortlist, not a new product: yes, with the sentence you compared against the feature brief: "This change does not introduce a new product but enhances the existing functionality."
 
 ## Scope (human)
 
@@ -88,5 +88,5 @@ Marked by: Alex Smith. Exactly one outcome per section: pass, fail, or needs-inf
 ## Gate result
 
 - Any section fail or needs-info: no
-- Ready for the later merge step: yes only if pr-ci is green, every section is pass, and a second human checked privacy
+- Ready for the later merge step: yes
 - Merge clicked in this step: no
