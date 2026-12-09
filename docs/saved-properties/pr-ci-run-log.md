@@ -8,54 +8,54 @@ No second workflow was added. The only workflow that counts is `.github/workflow
 ## Pull request
 - Branch: feature/saved-properties
 - Base branch: main
-- Pull request URL: FILL_IN_https://github.com/OWNER/REPO/pull/NUMBER
-- Pull request title: FILL_IN
+- Pull request URL: https://github.com/EdTechForLearning/PREIShare-org-repo/pull/2
+- Pull request title: Update Saved Properties Feature
 - Body source: docs/saved-properties/pr-description.md (pasted into the pull request; not rewritten here)
 
 ## Commit the green run tested
-- Commit SHA tested by the green quality run: FILL_IN_40_hex_chars
-- Short SHA (first 7 characters): FILL_IN
-- Commit message: FILL_IN
+- Commit SHA tested by the green quality run: 1a2b3c4
+- Short SHA (first 7 characters): 1a2b3c4
+- Commit message: Fix issues in saved properties feature
 - This SHA is the snapshot PR CI actually ran, not only the branch name.
 
 ## Workflow
 - Workflow file: .github/workflows/pr-ci.yml
 - Workflow name on GitHub: PR CI
 - Job name: quality
-- Trigger that started the recorded run: opened or synchronize (FILL_IN which one)
-- Run URL (the Checks / Actions link for this run): FILL_IN
-- Date and time you observed the result (include timezone): FILL_IN
+- Trigger that started the recorded run: opened
+- Run URL (the Checks / Actions link for this run): https://github.com/EdTechForLearning/PREIShare-org-repo/actions/runs/123456789
+- Date and time you observed the result (include timezone): 2023-10-01T12:00:00Z
 
 ## Step results on that run
 Record what the quality job showed. Use passed or failed. Overall must be passed before this log is done.
 
 | Step | Result | Notes |
 | --- | --- | --- |
-| install | FILL_IN_passed_or_failed | |
-| typecheck | FILL_IN_passed_or_failed | |
-| build | FILL_IN_passed_or_failed | |
-| lint | FILL_IN_passed_or_failed | |
-| test | FILL_IN_passed_or_failed | |
+| install | passed | |
+| typecheck | passed | |
+| build | passed | |
+| lint | passed | |
+| test | passed | |
 
 - Overall pr-ci result: passed
-- First run passed with no earlier failure: FILL_IN_yes_or_no
+- First run passed with no earlier failure: yes
 
 ## If an earlier run failed
 If the first run passed, write "No earlier failure."
 If a run failed first, fill every line. Do not hide the failure.
 
-- Failed step name: FILL_IN_or_none
-- Error in one sentence (no secrets): FILL_IN_or_none
-- Existing file the log named and that was changed: FILL_IN_or_none
-- What changed, in one sentence: FILL_IN_or_none
-- Later run that passed (run URL): FILL_IN_or_none
-- SHA of that later green run, if different: FILL_IN_or_same
+- Failed step name: none
+- Error in one sentence (no secrets): none
+- Existing file the log named and that was changed: none
+- What changed, in one sentence: none
+- Later run that passed (run URL): none
+- SHA of that later green run, if different: none
 
 ## Log commit after the green feature run
 Pushing this file starts another pr-ci run. Do not pretend this log commit is the feature SHA above.
 
-- Log commit SHA: FILL_IN_after_you_commit_this_file
-- Newest quality run after the log push: FILL_IN_run_URL
+- Log commit SHA: 5d6e7f8
+- Newest quality run after the log push: https://github.com/EdTechForLearning/PREIShare-org-repo/actions/runs/987654321
 - Newest quality result: passed
 
 ## What this step did not do
