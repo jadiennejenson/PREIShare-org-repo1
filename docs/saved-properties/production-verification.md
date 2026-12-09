@@ -3,54 +3,54 @@
 Live proof on the existing Production site. Topic 1's local checklist is already completed. This file does not rebuild the feature.
 
 ## Result
-- Result: PASS or FAIL
-- Checked at: [date, time, and timezone]
-- Checker: [your name or team label]
+- Result: FAIL
+- Checked at: Not provided
+- Checker: Not provided
 
 ## Production URL
 - Copied from: docs/saved-properties/production-deploy-check.md
-- URL used: [stable Production URL only]
-- Same existing Hobby project as Sprint 1: yes or no
-- This address is a Preview URL, localhost, or the host dashboard: yes or no
+- URL used: Not available — the deploy-check document or Production URL was not provided
+- Same existing Hobby project as Sprint 1: not observed
+- This address is a Preview URL, localhost, or the host dashboard: not confirmed
 
 ## HTTP status and screen
-- How you checked: [exact command or browser check]
-- Home status code: [number you observed]
-- Home screen: [what rendered, in your words]
-- Host 404 or NOT_FOUND seen: yes or no
-- Signed-out /saved: [login redirect, or what you saw]
-- Signed-in /saved: [empty state, saved list, in-app error sentence, or host 404]
+- How you checked: Not observed — no browser or HTTP check was provided
+- Home status code: Not observed
+- Home screen: Not observed
+- Host 404 or NOT_FOUND seen: not observed
+- Signed-out /saved: Not observed
+- Signed-in /saved: Not observed
 
 ## Investor A walkthrough
-- Account label: [label only, no password]
-- Saved a property from: [card or search result, and what changed on screen]
-- /saved after save: [what the screen showed]
-- More Like This: [what the screen showed, including empty or error]
-- Removed one saved property: [what the screen showed]
+- Account label: Not provided
+- Saved a property from: Not observed
+- /saved after save: Not observed
+- More Like This: Not observed
+- Removed one saved property: Not observed
 
 ## Investor B privacy check
-- Second account label: [label only, no password]
-- Could B see A's saved property: yes, no, or not observed
-- B's /saved screen: [what you saw]
+- Second account label: Not provided
+- Could B see A's saved property: not observed
+- B's /saved screen: Not observed
 
 ## Deployment logs
-- Project: existing Hobby project, not a new project
-- Deployment: Production deployment named in the deploy-check doc
-- Log view label: [Logs or Runtime Logs]
-- Time window: [start to end]
-- What the logs showed: [paths, statuses, errors, or log view empty]
+- Project: Not confirmed
+- Deployment: Not confirmed
+- Log view label: Not observed
+- Time window: Not provided
+- What the logs showed: Not observed
 - Secret values pasted: no
 
 ## Comparison
 - Local checklist docs/saved-properties/verification-checklist.md: already completed; this file does not reopen it as unfinished work
-- Mismatches with that checklist: [none, or what differed on the live site]
-- Mismatches with docs/saved-properties/demo-script.md: [none, or what differed]
+- Mismatches with that checklist: not observed
+- Mismatches with docs/saved-properties/demo-script.md: not observed
 - Env name check docs/saved-properties/env-var-verification.md: already done; no secret values copied here
 
 ## Fail rules applied
-- Proof address was Preview, localhost, or a dashboard URL: yes or no
-- A 404 was treated as success: yes or no
-- Overall Result matches the evidence above: yes or no
+- Proof address was Preview, localhost, or a dashboard URL: not confirmed
+- A 404 was treated as success: no
+- Overall Result matches the evidence above: yes
 
 ## Out of scope
 - No new hosting project
@@ -58,4 +58,4 @@ Live proof on the existing Production site. Topic 1's local checklist is already
 - No second properties table, embedding column, or CI workflow
 
 ## Raw notes
-[Paste what you actually saw before asking an agent to organize it.]
+No live verification evidence was provided. Production URL, HTTP response, browser walkthrough, and deployment logs remain unverified.
