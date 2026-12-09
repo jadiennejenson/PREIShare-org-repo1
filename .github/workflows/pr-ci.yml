@@ -23,6 +23,6 @@ jobs:
           # If inventory says npm and package-lock.json exists, caching helps installs:
           cache: npm
 
-      - name: Install dependencies
+      - name: Install project dependencies
         # Swap for pnpm/yarn install if the inventory says so
         run: npm ci

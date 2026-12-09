@@ -28,6 +28,11 @@ export const dashboardNavItems: NavItemConfig[] = [
     path: '/dashboard/profile',
     title: 'Your profile',
   },
+  {
+    label: 'Saved',
+    path: '/saved',
+    title: 'Saved',
+  },
 ];
 
 export function getPageTitle(pathname: string): string {
@@ -46,3 +51,4 @@ export function getPageTitle(pathname: string): string {
 
   return prefixMatch?.title ?? 'Dashboard';
 }
+

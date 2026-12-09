@@ -7,9 +7,12 @@ const navItems = [
 
 export function Sidebar() {
   return (
-    <aside className="hidden md:flex md:w-56 md:flex-col md:border-r md:bg-slate-50 p-4">
+    <aside
+      id="dashboard-sidebar"
+      className="dash-sidebar hidden md:flex md:w-56 md:flex-col md:border-r md:bg-slate-50 p-4"
+    >
       <p className="mb-4 text-sm font-semibold text-slate-700">PREIshare</p>
-      <nav aria-label="Dashboard">
+      <nav className="dash-nav" aria-label="Dashboard">
         <ul className="space-y-2">
           {navItems.map((item) => (
             <li key={item.to}>

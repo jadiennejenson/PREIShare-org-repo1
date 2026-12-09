@@ -5,6 +5,7 @@ import { App } from "./App";
 // Ensure these files exist and match App.tsx imports
 import "./index.css";
 import "./App.css";
+import './styles/dashboard.css'
 
 const rootEl = document.getElementById("root");
 const root = createRoot(rootEl!);

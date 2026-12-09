@@ -18,15 +18,15 @@ No app routes, no Supabase files, and no change to .github/workflows/pr-ci.yml.
 
 ## Pull request record
 
-- Pull request URL: REPLACE_WITH_YOUR_PULL_REQUEST_URL
+- Pull request URL: https://github.com/jadiennejenson/PREIShare-org-repo1/pull/3
 - Status: open
 - Merged: no
 
 ## CI record
 
 - Workflow file: .github/workflows/pr-ci.yml
-- Result: REPLACE_WITH_passed_OR_failed_OR_did_not_start
-- Actions run URL: REPLACE_WITH_ACTIONS_RUN_URL_OR_checks_note
+- Result: failed
+- Actions run URL: Checks note — the pr-ci workflow failed and no run URL was available.
 
 ## Human learner note — do not paste this section into the AI review
 

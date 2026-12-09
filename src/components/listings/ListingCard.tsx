@@ -1,18 +1,21 @@
-export type ListingCardProps = {
+import { SavePropertyButton } from "./SavePropertyButton";
+
+type ListingCardProps = {
   listing: {
-    id: string
-    title: string
-    city: string
-    status: string
-  }
-}
+    id: string;
+    title: string; // Assuming title is part of the listing object
+    address: string; // Assuming address is part of the listing object
+    price: number; // Assuming price is part of the listing object
+  };
+};
 
 export function ListingCard({ listing }: ListingCardProps) {
   return (
-    <article aria-label={listing.title}>
-      <h2>{listing.title}</h2>
-      <p>{listing.city}</p>
-      <p>Status: {listing.status}</p>
+    <article>
+      <h2>{listing.title}</h2> {/* Render the title */}
+      <p>{listing.address}</p> {/* Render the address */}
+      <p>${listing.price.toFixed(2)}</p> {/* Render the price */}
+      <SavePropertyButton propertyId={listing.id} /> {/* Pass the correct prop to SavePropertyButton */}
     </article>
-  )
+  );
 }

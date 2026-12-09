@@ -5,3 +5,4 @@ export type {
   ClosedInvestorListing,
   OpenInvestorListing,
 } from './investor-listing';
+export type { SavedProperty } from "./saved-property";
