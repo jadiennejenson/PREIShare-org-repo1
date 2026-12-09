@@ -4,26 +4,24 @@ Who this is for: the PREIshare sponsor (plain language) and a future hiring mana
 
 ## What an investor can do on Monday
 
-Write 4 to 6 everyday sentences. No keys, no SQL, no "it works" by itself.
-
 - A signed-in investor can save a property from an existing property card and from search results.
 - They can remove a property from that private shortlist.
-- They can open /saved from the existing navigation.
-- On a saved property they can see More Like This, which reuses the similarity helper that was already in the app.
-- The stable Production URL has not been recorded in this evidence package, so it cannot yet be named as live proof from the existing Vercel Hobby project.
-- A Preview URL, localhost, or 404 is not the proof of a live Production deployment.
+- They can open `/saved` from the existing navigation.
+- On a saved property they can see More Like This, which reuses the similarity helper already in the app.
+- The stable Production URL is not recorded in the available verification evidence and cannot be named as proof.
+- A Preview URL, localhost, or 404 is not proof of a live Production deployment.
 
 ## Privacy a sponsor can repeat
 
 Each investor can see and change only their own saves because the database returns only that person's rows. Hiding the Save button is not the protection.
 
-The rehearsal evidence is not complete: the available Production verification record shows no observed Save, Remove, /saved, More Like This, or second-account privacy result.
+The rehearsal evidence is incomplete: no concrete Save, Remove, `/saved`, More Like This, or second-account privacy observation is recorded.
 
 ## What changed since the topic 1 handoff
 
-The feature branch is not confirmed from the available merge record and must not be named until that record is checked.
+The merged feature branch is not confirmed in the available records.
 
-Topic 1's shortlist is not yet confirmed live in the available Production evidence. The existing topic 1 handoff should be treated as historical until `docs/saved-properties/production-verification.md` records a successful walkthrough on the stable Production address.
+Topic 1's shortlist cannot honestly be described as done and live until the stable URL and successful Production walkthrough are present in `docs/saved-properties/production-verification.md`.
 
 ## Delivery proof
 
@@ -35,11 +33,11 @@ Topic 1's shortlist is not yet confirmed live in the available Production eviden
 
 ## What a hiring manager can check
 
-Three to five sentences: you directed an agent to draft notes, then you judged them against the feature that already existed. You did not treat a preview link as the live site. You did not paste secrets.
+You directed an agent to draft notes, then judged them against the existing feature. You did not treat a preview link as the live site or paste secrets.
 
 ## Honest next actions
 
-Complete the live Production walkthrough on the existing Hobby project, then update the verification record and this handoff with the stable URL and observed Investor A and Investor B actions.
+Complete the live Production walkthrough on the existing Vercel Hobby project and record its stable URL, observed `/saved` action, and Investor B privacy result.
 
 ## What we did not do
 
