@@ -10,22 +10,20 @@ Write 4 to 6 everyday sentences. No keys, no SQL, no "it works" by itself.
 - They can remove a property from that private shortlist.
 - They can open /saved from the existing navigation.
 - On a saved property they can see More Like This, which reuses the similarity helper that was already in the app.
-- Name the stable Production URL from docs/saved-properties/production-verification.md. Say it is the same Vercel Hobby project recorded in docs/vercel-hobby-setup.md.
-- Say a Preview URL, localhost, and a 404 are not this proof.
+- The stable Production URL has not been recorded in this evidence package, so it cannot yet be named as live proof from the existing Vercel Hobby project.
+- A Preview URL, localhost, or 404 is not the proof of a live Production deployment.
 
 ## Privacy a sponsor can repeat
 
-One everyday sentence: each investor can see and change only their own saves because the database returns only that person's rows. Hiding the Save button is not the protection.
+Each investor can see and change only their own saves because the database returns only that person's rows. Hiding the Save button is not the protection.
 
-Then one sentence on what the rehearsal actually showed (a screen name plus what happened, including the second test account only if docs/saved-properties/demo-rehearsal.md recorded it).
+The rehearsal evidence is not complete: the available Production verification record shows no observed Save, Remove, /saved, More Like This, or second-account privacy result.
 
 ## What changed since the topic 1 handoff
 
-Link docs/handoff/sprint7-topic1-saved-properties-handoff.md.
+The feature branch is not confirmed from the available merge record and must not be named until that record is checked.
 
-State that topic 1's shortlist is done and live. The earlier note said it was not on Production yet. That warning is outdated because this topic merged and verified the same Production URL.
-
-Feature branch that was merged: (name from the topic 1 handoff or the merge record; do not invent a second branch).
+Topic 1's shortlist is not yet confirmed live in the available Production evidence. The existing topic 1 handoff should be treated as historical until `docs/saved-properties/production-verification.md` records a successful walkthrough on the stable Production address.
 
 ## Delivery proof
 
@@ -41,9 +39,7 @@ Three to five sentences: you directed an agent to draft notes, then you judged t
 
 ## Honest next actions
 
-List only next actions that do not rebuild the course stack. Allowed shape: a sponsor question, an interview explanation, or a later small change on this same repo and same Hobby project.
-
-Do not list: a new app, a new or recreated properties table, a second saved_properties table, a second embedding column, a second CI workflow, or a new Vercel project.
+Complete the live Production walkthrough on the existing Hobby project, then update the verification record and this handoff with the stable URL and observed Investor A and Investor B actions.
 
 ## What we did not do
 
