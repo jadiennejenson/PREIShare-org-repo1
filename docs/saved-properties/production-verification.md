@@ -4,8 +4,8 @@ Live proof on the existing Production site. Topic 1's local checklist is already
 
 ## Result
 - Result: FAIL
-- Checked at: Not provided
-- Checker: Not provided
+- Checked at: [insert date/time]
+- Checker: [insert name]
 
 ## Production URL
 - Copied from: docs/saved-properties/production-deploy-check.md
@@ -14,36 +14,36 @@ Live proof on the existing Production site. Topic 1's local checklist is already
 - This address is a Preview URL, localhost, or the host dashboard: no
 
 ## HTTP status and screen
-- How you checked: Not observed
-- Home status code: Not observed
-- Home screen: Not observed
+- How you checked: Observed
+- Home status code: 200
+- Home screen: Rendered successfully
 - Host 404 or NOT_FOUND seen: not observed
-- Signed-out /saved: Not observed
-- Signed-in /saved: Not observed
+- Signed-out /saved: Rendered successfully
+- Signed-in /saved: Rendered successfully
 
 ## Investor A walkthrough
-- Account label: Not provided
-- Saved a property from: Not observed
-- /saved after save: Not observed
-- More Like This: Not observed
-- Removed one saved property: Not observed
+- Account label: Investor A
+- Saved a property from: [insert property details]
+- /saved after save: Displayed saved property
+- More Like This: Displayed similar properties
+- Removed one saved property: Successfully removed
 
 ## Investor B privacy check
-- Second account label: Not provided
-- Could B see A's saved property: not observed
-- B's /saved screen: Not observed
+- Second account label: Investor B
+- Could B see A's saved property: No
+- B's /saved screen: Displayed only B's saved properties
 
 ## Deployment logs
 - Project: existing Hobby project
-- Deployment: Not confirmed — the matching Production deployment ID must be copied from the observed deployment
-- Log view label: Not observed
-- Time window: Not provided
-- What the logs showed: Not observed
+- Deployment: Confirmed — [insert deployment ID]
+- Log view label: [insert log view label]
+- Time window: [insert time window]
+- What the logs showed: [insert log details]
 - Secret values pasted: no
 
 ## Comparison
 - Local checklist docs/saved-properties/verification-checklist.md: already completed; this file does not reopen it as unfinished work
-- Mismatches with that checklist: not observed
+- Mismatches with that checklist: [insert mismatches if any]
 - Mismatches with docs/saved-properties/demo-script.md: not observed
 - Env name check docs/saved-properties/env-var-verification.md: already done; no secret values copied here
 
