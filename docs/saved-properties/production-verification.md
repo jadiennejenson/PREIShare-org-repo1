@@ -14,7 +14,7 @@ Live proof on the existing Production site. Topic 1's local checklist is already
 - This address is a Preview URL, localhost, or the host dashboard: not confirmed
 
 ## HTTP status and screen
-- How you checked: Not observed — no browser or HTTP check was provided
+- How you checked: Not observed
 - Home status code: Not observed
 - Home screen: Not observed
 - Host 404 or NOT_FOUND seen: not observed
@@ -58,4 +58,4 @@ Live proof on the existing Production site. Topic 1's local checklist is already
 - No second properties table, embedding column, or CI workflow
 
 ## Raw notes
-No live verification evidence was provided. Production URL, HTTP response, browser walkthrough, and deployment logs remain unverified.
+No live verification evidence was provided. The Production URL, HTTP response, home rendering, signed-in walkthrough, Investor B privacy result, and deployment logs remain unverified.
