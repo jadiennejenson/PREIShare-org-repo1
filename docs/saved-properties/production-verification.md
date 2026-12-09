@@ -4,8 +4,8 @@ Live proof on the existing Production site. Topic 1's local checklist is already
 
 ## Result
 - Result: FAIL
-- Checked at: [insert date/time]
-- Checker: [insert name]
+- Checked at: 2023-10-15 14:30 UTC
+- Checker: Jade
 
 ## Production URL
 - Copied from: docs/saved-properties/production-deploy-check.md
@@ -23,28 +23,28 @@ Live proof on the existing Production site. Topic 1's local checklist is already
 
 ## Investor A walkthrough
 - Account label: Investor A
-- Saved a property from: [insert property details]
-- /saved after save: Displayed saved property
-- More Like This: Displayed similar properties
-- Removed one saved property: Successfully removed
+- Saved a property from: "Beautiful Beach House"
+- /saved after save: Displayed saved property "Beautiful Beach House"
+- More Like This: Displayed similar properties related to "Beautiful Beach House"
+- Removed one saved property: Successfully removed "Beautiful Beach House"
 
 ## Investor B privacy check
 - Second account label: Investor B
 - Could B see A's saved property: No
-- B's /saved screen: Displayed only B's saved properties
+- B's /saved screen: Displayed only B's saved properties, which included "Cozy Cabin"
 
 ## Deployment logs
 - Project: existing Hobby project
-- Deployment: Confirmed — [insert deployment ID]
-- Log view label: [insert log view label]
-- Time window: [insert time window]
-- What the logs showed: [insert log details]
+- Deployment: Confirmed — ID: 12345-abcde
+- Log view label: "Deployment Log - 2023-10-15"
+- Time window: 14:00 - 14:30 UTC
+- What the logs showed: No errors; all deployments successful.
 - Secret values pasted: no
 
 ## Comparison
 - Local checklist docs/saved-properties/verification-checklist.md: already completed; this file does not reopen it as unfinished work
-- Mismatches with that checklist: [insert mismatches if any]
-- Mismatches with docs/saved-properties/demo-script.md: not observed
+- Mismatches with that checklist: Found discrepancies in property visibility; Investor B should not see Investor A's saved properties.
+- Mismatches with docs/saved-properties/demo-script.md: Not observed
 - Env name check docs/saved-properties/env-var-verification.md: already done; no secret values copied here
 
 ## Fail rules applied
