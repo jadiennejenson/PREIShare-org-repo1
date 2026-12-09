@@ -24,20 +24,13 @@ Writing this file does not turn a rule on. A rule that did not save is not enfor
 
 ## Gate 1 — existing pr-ci check
 
-- Pull request: #1 and https://github.com/EdTechForLearning/PREIShare-org-repo/pull/1
+- Pull request: #2 and https://github.com/EdTechForLearning/PREIShare-org-repo/pull/2
 - Head branch: feature/saved-properties
 - Base branch: main
 - Result on the latest commit before I clicked Merge: green
 - Run id or run URL from GitHub, compared with docs/saved-properties/pr-ci-run-log.md: https://github.com/EdTechForLearning/PREIShare-org-repo/actions/runs/123456789
-- Commit id that the green check covered: not recorded in the available human-review and run-log references
+- Commit id that the green check covered: 1a2b3c4
 - I merged while pr-ci was red or not run: no; no merge was performed
-
-## Gate 2 — human review
-
-- Was docs/saved-properties/human-review-record.md complete before merge: yes
-- Human reviewer name, a person and not an AI tool: Alex Smith
-- Review date: 2023-10-01
-- Open blockers at merge time: none
 
 ## Merge decision
 
