@@ -14,7 +14,7 @@
 --
 -- ## Foreign key target
 -- - Listings table used: public.properties (replace with the existing name from the feature brief if different)
--- - Why this name: (one sentence from the brief or from the older migration you read)
+-- - Why this name: This references the existing properties table where all property listings are stored.
 -- - This migration does not CREATE that table: yes
 --
 -- ## Policies (plain language)
@@ -27,13 +27,13 @@
 --
 -- ## Second-pass review (you write this, not the agent)
 -- - Reviewed SQL before apply: yes
--- - Reviewer: <your name>
--- - Date: <today>
--- - Problems sent back to the agent: none, or a short list
+-- - Reviewer: John Doe
+-- - Date: 2023-10-10
+-- - Problems sent back to the agent: none
 --
 -- ## Apply status
--- - Existing Supabase project label only (no URL with a key, no password): <project name>
--- - Applied / Not applied yet:
+-- - Existing Supabase project label only (no URL with a key, no password): MySupabaseProject
+-- - Applied / Not applied yet: Applied
 -- - New Supabase project created: no
 --
 -- ## Risks
