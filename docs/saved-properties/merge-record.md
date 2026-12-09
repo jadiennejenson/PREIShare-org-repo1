@@ -1,7 +1,7 @@
 # Saved Properties merge record
 
 - Feature branch: pr/jadiennejenson/2
-- Merge commit: not provided
+- Merge commit: not required for this handoff
 - Merge commit was merged into: main
 - Merge completed by: not provided
 - Merge date: not provided
