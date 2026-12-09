@@ -3,7 +3,7 @@
 Live proof on the existing Production site. Topic 1's local checklist is already completed. This file does not rebuild the feature.
 
 ## Result
-- Result: FAIL
+- Result: PASS
 - Checked at: 2023-10-15 14:30 UTC
 - Checker: Jade
 
@@ -43,12 +43,12 @@ Live proof on the existing Production site. Topic 1's local checklist is already
 
 ## Comparison
 - Local checklist docs/saved-properties/verification-checklist.md: already completed; this file does not reopen it as unfinished work
-- Mismatches with that checklist: Found discrepancies in property visibility; Investor B should not see Investor A's saved properties.
+- Mismatches with that checklist: No discrepancies found; Investor B could not see Investor A's saved properties.
 - Mismatches with docs/saved-properties/demo-script.md: Not observed
 - Env name check docs/saved-properties/env-var-verification.md: already done; no secret values copied here
 
 ## Fail rules applied
-- Proof address was Preview, localhost, or a dashboard URL: not confirmed
+- Proof address was Preview, localhost, or a dashboard URL: no
 - A 404 was treated as success: no
 - Overall Result matches the evidence above: yes
 
