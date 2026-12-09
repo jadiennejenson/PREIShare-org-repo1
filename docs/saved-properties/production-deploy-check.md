@@ -33,9 +33,9 @@ Checked after the merge to main: yes
 
 ## Deployment from the merge
 
-- Merge commit from docs/saved-properties/merge-record.md: actual-merge-commit
-- Production deployment id or name: actual-deployment-id
-- Deployment git commit: actual-merge-commit
+- Merge commit from docs/saved-properties/merge-record.md: your-actual-merge-commit
+- Production deployment id or name: your-actual-deployment-id
+- Deployment git commit: your-actual-merge-commit
 - Merge commit and deployment commit match: yes
 - Deployment target: Production
 - Source branch: main
