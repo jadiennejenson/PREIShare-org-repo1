@@ -1,6 +1,6 @@
 // src/components/layout/AppShell.tsx
 import type { ReactNode } from 'react'
-import { Sidebar } from '../dashboard/Sidebar'
+import { Sidebar } from './Sidebar'
 import { Header } from './Header'
 
 type AppShellProps = {
@@ -21,11 +21,11 @@ export function AppShell({
   children,
 }: AppShellProps) {
   return (
-    <div className="app-shell">
+    <div className="dashboard-shell">
       <Sidebar />
-      <div className="app-shell-main-column">
+      <div className="dashboard-workspace">
         <Header title={title} />
-        <main className="app-shell-content" id="main-content">
+        <main className="dashboard-main" id="main-content">
           {children}
         </main>
       </div>
