@@ -24,14 +24,36 @@ export function SavePropertyButton({
 
   async function onClick() {
     if (pending || !propertyId) return
+
     setPending(true)
     setErrorMessage('')
+
     try {
       if (saved) {
-        await removeSavedProperty({ data: { propertyId } })
+        const result = await removeSavedProperty({
+          data: { propertyId },
+        })
+
+        if (result && typeof result === 'object' && 'ok' in result && !result.ok) {
+          setErrorMessage(
+            'We could not update your shortlist. Nothing was changed. Please try again.',
+          )
+          return
+        }
+
         setSaved(false)
       } else {
-        await saveProperty({ data: { propertyId } })
+        const result = await saveProperty({
+          data: { propertyId },
+        })
+
+        if (result && typeof result === 'object' && 'ok' in result && !result.ok) {
+          setErrorMessage(
+            'We could not update your shortlist. Nothing was changed. Please try again.',
+          )
+          return
+        }
+
         setSaved(true)
       }
     } catch {

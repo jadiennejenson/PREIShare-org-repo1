@@ -9,7 +9,7 @@ type SavedPageData = {
   saved: SavedProperty[]
 }
 
-export const Route = createFileRoute()({
+export const Route = createFileRoute('/saved')({
   beforeLoad: async () => {
     const session = await getSession()
     if (!session) {

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { AppShell } from "./components/layout/AppShell";
+import type { ReactNode } from "react";
 import { DealsList } from "./components/dashboard/DealsList";
 import { MetricCard } from "./components/dashboard/MetricCard";
 import { PortfolioSummary } from "./components/dashboard/PortfolioSummary";
@@ -33,7 +33,7 @@ export function App() {
 
   const activeProjects = getProjectsByStatus(projects, "active");
 
-  let page: React.ReactNode;
+  let page: ReactNode;
 
   if (path === "/dashboard/listings" || path === "/listings") {
     page = (
@@ -169,7 +169,7 @@ export function App() {
   }
 
   return (
-    <AppShell>
+    <div className="dash-shell">
       <nav className="app-nav" aria-label="Primary navigation">
         <a className={path === "/dashboard" || path === "/" ? "active" : ""} href="/dashboard">Dashboard</a>
         <a className={path.includes("listings") ? "active" : ""} href="/dashboard/listings">Listings</a>
@@ -177,7 +177,7 @@ export function App() {
         <a className={path === "/saved" ? "active" : ""} href="/saved">Saved</a>
       </nav>
       {page}
-    </AppShell>
+    </div>
   );
 }
 
