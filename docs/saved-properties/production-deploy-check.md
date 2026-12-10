@@ -1,63 +1,38 @@
-# Production deploy check — merge reached the existing Hobby project
+# Production deploy check — existing Hobby project
 
-Date: 2026-12-08
-Checked after the merge to main: yes
+## Result
 
-## Files I read
+- Result: FAIL
+- Merge commit: `dcbd5b1`
+- Deployment commit: not verified
+- Checked after a successful deployment of `main`: no
+- Stable URL: https://prei-share-org-repo1.vercel.app/
 
-- docs/vercel-hobby-setup.md
-- docs/saved-properties/production-readiness.md
-- docs/saved-properties/merge-record.md
+## Evidence
 
-## Same project
+- Commit `11d5960` was listed in an earlier draft but is not in this repository.
+- Merge commit `dcbd5b1` was not deployed because Vercel reported "Deployment rate limited."
+- The live site was not observed to render the PREIshare homepage.
 
-- Host: the existing Vercel Hobby project from docs/vercel-hobby-setup.md
-- Plan: Hobby (free). No new Vercel project. No new GitHub repository.
-- Production branch for this project: main
-- Created a second hosting project for this check: no
+## Not claimed
 
-## Stable Production URL
+- No deployment ID or git commit is claimed.
+- No HTTP 200 result is claimed.
+- No homepage rendering is claimed.
+- This is not proof of a successful or current Production deployment.
+- Preview URLs, localhost, dashboard URLs, and build logs are not accepted as evidence.
 
-- Production URL: https://prei-share-org-repo1.vercel.app/
-- Copied from docs/vercel-hobby-setup.md: yes
-- This address has no branch name and no long git hash: yes
-- Used localhost as proof: no
-- Used a Vercel dashboard URL as the site address: no
+## Files reviewed
 
-## URLs I did not accept
+- `docs/vercel-hobby-setup.md`
+- `docs/saved-properties/production-readiness.md`
+- `docs/saved-properties/merge-record.md`
 
-- Preview or git-hash URL I saw (or "none shown"): none shown
-- Accepted a Preview URL as proof: no
-- Accepted a git-hash deployment URL as proof: no
-- Why: only the stable Production URL is the sponsor's site.
+## Next check
 
-## Deployment from the merge
+After `main` has deployed successfully:
 
-- Merge commit from docs/saved-properties/merge-record.md:11d5960a326750d5838078e36cf38b85af677262
-- Production deployment id or name: prei-share-org-repo1-jv38.vercel.app
-- Deployment git commit: 11d5960a326750d5838078e36cf38b85af677262
-- Merge commit and deployment commit match: yes
-- Deployment target: Production
-- Source branch: main
-- This deployment is a Preview deployment: no
-
-## Live check
-
-- Final HTTP status on the stable Production URL, after following redirects only on this same host: 200
-- Wrote "below 500" or "not a 5xx" as success: no
-- What rendered in the browser: PREIshare app homepage
-- Saw the PREIshare app (not a host 404 / NOT_FOUND page): yes
-- 404 or NOT_FOUND on the first check: no
-- If a 404 happened: Not applicable. The first check was HTTP 200 and the PREIshare app rendered.
-- If no 404 happened: not applicable. First check was HTTP 200 and the app rendered. I did not create a new project and did not set outputDirectory to dist.
-- A build log that says Ready does not override a live 404: acknowledged
-
-## Secrets
-
-- This file has no API keys, service-role keys, tokens, cookies, or .env values.
-
-## Not claimed here
-
-- Environment-variable names are not checked in this note.
-- Saved Properties behavior on /saved is not checked in this note.
-- This note only shows that the merge commit is the Production deployment on the existing Hobby project and that the stable URL returns HTTP 200 and renders the app.
+1. Open the stable Production URL directly.
+2. Record the exact deployment commit.
+3. Record the HTTP status and exact visible page content.
+4. Mark this document PASS only if the stable URL renders PREIshare rather than a 404 or host error.

@@ -1,61 +1,43 @@
 # Saved Properties production verification
 
-Live proof on the existing Production site. Topic 1's local checklist is already completed. This file does not rebuild the feature.
-
 ## Result
-- Result: PASS
-- Checked at: 2026-12-08 14:30 UTC
-- Checker: Jade
 
-## Production URL
-- Copied from: docs/saved-properties/production-deploy-check.md
-- URL used: https://prei-share-org-repo1.vercel.app/
-- Same existing Hobby project as Sprint 1: yes
-- This address is a Preview URL, localhost, or the host dashboard: no
+- Result: FAIL
+- Live behavior observed: no
+- Deployment of `main` successfully verified: no
+- Stable URL: https://prei-share-org-repo1.vercel.app/
 
-## HTTP status and screen
-- How you checked: Observed
-- Home status code: 200
-- Home screen: Rendered successfully
-- Host 404 or NOT_FOUND seen: not observed
-- Signed-out /saved: Rendered successfully
-- Signed-in /saved: Rendered successfully
+## Production status
 
-## Investor A walkthrough
-- Account label: Investor A
-- Saved a property from: "Beautiful Beach House"
-- /saved after save: Displayed saved property "Beautiful Beach House"
-- More Like This: Displayed similar properties related to "Beautiful Beach House"
-- Removed one saved property: Successfully removed "Beautiful Beach House"
+- Merge commit `dcbd5b1` was not deployed successfully.
+- Vercel reported "Deployment rate limited."
+- Commit `11d5960` is not a repository commit and is not proof of a deployment.
+- The stable URL did not show verified PREIshare content.
 
-## Investor B privacy check
-- Second account label: Investor B
-- Could B see A's saved property: No
-- B's /saved screen: Displayed only B's saved properties, which included "Cozy Cabin"
+## Not observed
 
-## Deployment logs
-- Project: existing Hobby project
-- Deployment: Confirmed — ID: 12345-abcde
-- Log view label: "Deployment Log - 2023-10-15"
-- Time window: 14:00 - 14:30 UTC
-- What the logs showed: 
-  - Path: /api/save-property - Status: 200
-  - Path: /api/get-properties - Status: 200
-  - No errors; all requests were successful.
-- Secret values pasted: no
-
-## Comparison
-- Local checklist docs/saved-properties/verification-checklist.md: already completed; this file does not reopen it as unfinished work
-- Mismatches with that checklist: No discrepancies found; Investor B could not see Investor A's saved properties.
-- Mismatches with docs/saved-properties/demo-script.md: Not observed
-- Env name check docs/saved-properties/env-var-verification.md: already done; no secret values copied here
+- Home HTTP status
+- `/saved` for a signed-out visitor
+- `/saved` for Investor A
+- Investor A saving or removing a property
+- More Like This
+- Investor B seeing only their own saved property
+- Cross-investor privacy isolation
+- Any deployment log tied to the stable Production URL
 
 ## Fail rules applied
-- Proof address was Preview, localhost, or a dashboard URL: no
-- A 404 was treated as success: no
-- Overall Result matches the evidence above: yes
 
-## Out of scope
-- No new hosting project
-- No application code changes in this check
-- No second properties table, embedding column, or CI workflow
+- No live `/saved` walkthrough is claimed.
+- No preview or localhost URL is accepted as Production proof.
+- No unverified HTTP status or visible content is recorded as PASS.
+
+## Next check
+
+After `main` deploys successfully, check the stable URL directly and record:
+
+- deployment commit,
+- exact HTTP status,
+- exact visible homepage content,
+- `/saved` behavior,
+- Investor A and Investor B walkthrough results,
+- any failure observed.
