@@ -40,7 +40,7 @@
 
 ## References
 
-- Sprint brief: `../docs/sprint7-topic2-brief.md`
-- Information architecture: `../docs/ia.md`
-- Component plan: `../docs/component-plan.md`
-- Verification checklist: `../docs/saved-properties/verification-checklist.md`
+- [Investor dashboard brief](investor-dashboard-brief.md)
+- [Dashboard IA](dashboard-ia.md)
+- [Component plan](component-plan.md)
+- [Verification checklist](verification-checklist.md)

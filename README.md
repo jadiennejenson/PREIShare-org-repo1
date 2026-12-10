@@ -29,3 +29,14 @@ Handoff and architecture documentation:
 - [Architecture decisions](docs/architecture-decisions.md)
 
 The initial dashboard shell includes only the `/` route. Additional portfolio, deals, profile, and other routes are not included yet.
+
+## Investor dashboard routes
+
+The app includes investor dashboard screens at:
+
+- `/dashboard`
+- `/portfolio`
+- `/deals`
+- `/profile`
+
+See [Sprint 3 handoff](docs/sprint3-handoff.md) and [Architecture decisions](docs/architecture-decisions.md) for implementation and documentation details.
