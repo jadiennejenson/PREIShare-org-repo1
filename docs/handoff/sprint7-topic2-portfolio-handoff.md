@@ -28,6 +28,11 @@ The saved-properties implementation and documentation are still awaiting final l
 - Environment-variable name check: ../saved-properties/env-var-verification.md
 - Production verification: ../saved-properties/production-verification.md
 
+## Implementation branch
+
+- Work was completed on `pr/jadiennejenson/2`.
+- `feature/saved-properties` was not the branch used.
+
 ## What a hiring manager can check
 
 The implementation should be judged against the feature behavior, including signed-in access, private saves, search integration, and More Like This.
