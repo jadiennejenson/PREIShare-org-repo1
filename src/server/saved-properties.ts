@@ -34,6 +34,7 @@ type SavedPropertyRow = {
   user_id: string
   property_id: string
   created_at: string
+  listing?: SavedProperty['listing']
 }
 
 function toSavedProperty(row: SavedPropertyRow): SavedProperty {
