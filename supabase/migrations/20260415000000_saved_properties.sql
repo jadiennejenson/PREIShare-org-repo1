@@ -1,10 +1,3 @@
--- COMPARISON SCAFFOLD — not a file to paste in without review.
--- Your coding agent writes supabase/migrations/20260415000000_saved_properties.sql.
--- You compare their SQL to this shape, then keep their file only if it matches the rules.
--- Adds ONLY the shortlist. Does not create or alter the listings table.
--- If docs/saved-properties/feature-brief.md names a different EXISTING listings table,
--- point property_id at that table. Do not CREATE it in this file.
-
 create table if not exists public.saved_properties (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
