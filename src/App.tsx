@@ -1,4 +1,10 @@
 import { useMemo, useState } from "react";
+import { AppShell } from "./components/layout/AppShell";
+import { DealsList } from "./components/dashboard/DealsList";
+import { MetricCard } from "./components/dashboard/MetricCard";
+import { PortfolioSummary } from "./components/dashboard/PortfolioSummary";
+import { PortfolioTable } from "./components/dashboard/PortfolioTable";
+import { RecentActivity } from "./components/dashboard/RecentActivity";
 import "./App.css";
 import "./index.css";
 import { projects } from "./data/projects";
@@ -7,11 +13,10 @@ import {
   formatDueDate,
   getProjectsByStatus,
 } from "./utils/projectUtils";
-import { AppShell } from "./components/layout/AppShell";
 
 export function App() {
   const path =
-    typeof window === "undefined" ? "/" : window.location.pathname;
+    typeof window === "undefined" ? "/dashboard" : window.location.pathname;
   const [query, setQuery] = useState("");
 
   const visibleProjects = useMemo(() => {
@@ -32,131 +37,111 @@ export function App() {
 
   const activeProjects = getProjectsByStatus(projects, "active");
 
+  let page;
+
+  if (path === "/dashboard/listings") {
+    page = (
+      <section>
+        <h1>Listings</h1>
+        <DealsList />
+        <PortfolioTable />
+      </section>
+    );
+  } else if (path === "/search") {
+    page = (
+      <section>
+        <h1>Property search</h1>
+        <input
+          type="search"
+          aria-label="Search properties"
+          placeholder="Search PREIshare listings"
+        />
+      </section>
+    );
+  } else if (path === "/saved") {
+    page = (
+      <section>
+        <h1>Saved properties</h1>
+        <p>No saved properties yet.</p>
+      </section>
+    );
+  } else {
+    page = (
+      <>
+        <h1>Investor Dashboard</h1>
+
+        <div
+          style={{
+            display: "grid",
+            gap: 16,
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+          }}
+        >
+          <MetricCard
+            label="Total portfolio"
+            value="$300,000"
+            hint="Sample value"
+          />
+          <MetricCard
+            label="Active deals"
+            value="2"
+            hint="Open opportunities"
+          />
+          <MetricCard
+            label="Properties"
+            value="4"
+            hint="Current holdings"
+          />
+        </div>
+
+        <PortfolioSummary
+          totalLabel="$300,000"
+          holdings={[
+            {
+              id: "h1",
+              name: "Sample Multifamily Fund A",
+              allocationLabel: "40%",
+              valueLabel: "$120,000",
+            },
+            {
+              id: "h2",
+              name: "Sample Industrial Note B",
+              allocationLabel: "35%",
+              valueLabel: "$105,000",
+            },
+          ]}
+        />
+
+        <RecentActivity
+          isSampleData
+          items={[
+            {
+              id: "a1",
+              title: "Distribution posted",
+              detail: "Sample Multifamily Fund A",
+              dateLabel: "Mar 1, 2026",
+            },
+          ]}
+        />
+
+        <DealsList />
+        <PortfolioTable />
+      </>
+    );
+  }
+
   return (
     <AppShell>
-      <main
-        style={{
-          maxWidth: 960,
-          margin: "0 auto",
-          padding: "24px",
-          fontFamily: "system-ui",
-        }}
-      >
-        <header style={{ marginBottom: 24 }}>
-          <h1>PREIshare</h1>
-          <nav aria-label="Primary navigation">
-            <a href="/">Dashboard</a>
-            {" · "}
-            <a href="/search">Search properties</a>
-            {" · "}
-            <a href="/saved">Saved properties</a>
-          </nav>
-        </header>
-
-        {path === "/" && (
-          <>
-            <section>
-              <h2>Property overview</h2>
-              <ul>
-                <li>Planned: {countByStatus(projects, "planned")}</li>
-                <li>Active: {countByStatus(projects, "active")}</li>
-                <li>Blocked: {countByStatus(projects, "blocked")}</li>
-                <li>Done: {countByStatus(projects, "done")}</li>
-              </ul>
-            </section>
-
-            <section style={{ marginTop: 24 }}>
-              <h2>Active properties</h2>
-              {activeProjects.length === 0 ? (
-                <p>No active properties are available.</p>
-              ) : (
-                <div
-                  style={{
-                    display: "grid",
-                    gap: 16,
-                    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                  }}
-                >
-                  {activeProjects.map((project) => (
-                    <article
-                      key={project.id}
-                      style={{
-                        border: "1px solid #ddd",
-                        borderRadius: 8,
-                        padding: 16,
-                      }}
-                    >
-                      <h3>{project.name}</h3>
-                      <p>Status: {project.status}</p>
-                      <p>Due: {formatDueDate(project)}</p>
-                      <p>Tags: {project.tags.join(", ")}</p>
-                    </article>
-                  ))}
-                </div>
-              )}
-            </section>
-          </>
-        )}
-
-        {path === "/search" && (
-          <section>
-            <h2>Property search</h2>
-            <label htmlFor="property-search">Search properties</label>
-            <input
-              id="property-search"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search name, status, or tags"
-              style={{
-                display: "block",
-                width: "100%",
-                maxWidth: 480,
-                margin: "8px 0 20px",
-                padding: 10,
-              }}
-            />
-
-            {visibleProjects.length === 0 ? (
-              <p>No properties match your search.</p>
-            ) : (
-              <div
-                style={{
-                  display: "grid",
-                  gap: 16,
-                  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                }}
-              >
-                {visibleProjects.map((project) => (
-                  <article
-                    key={project.id}
-                    style={{
-                      border: "1px solid #ddd",
-                      borderRadius: 8,
-                      padding: 16,
-                    }}
-                  >
-                    <h3>{project.name}</h3>
-                    <p>{project.status}</p>
-                    <p>Tags: {project.tags.join(", ")}</p>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
-        )}
-
-        {path === "/saved" && (
-          <section>
-            <h2>Saved properties</h2>
-            <p>You have not saved any properties yet.</p>
-            <p>
-              <a href="/search">Search properties</a> to add one to your
-              shortlist.
-            </p>
-          </section>
-        )}
-      </main>
+      <nav aria-label="Primary navigation">
+        <a href="/dashboard">Dashboard</a>
+        {" · "}
+        <a href="/dashboard/listings">Listings</a>
+        {" · "}
+        <a href="/search">Search</a>
+        {" · "}
+        <a href="/saved">Saved</a>
+      </nav>
+      {page}
     </AppShell>
   );
 }
