@@ -8,33 +8,39 @@ Who this is for: the PREIshare sponsor (plain language) and a future hiring mana
 - They can remove a property from that private shortlist.
 - They can open `/saved` from the existing navigation.
 - On a saved property they can see More Like This, which reuses the similarity helper already in the app.
-- The stable Production URL is https://prei-share-org-repo1.vercel.app/.
-- It is the existing Vercel Hobby project; no new hosting project was created.
-- A Preview URL, localhost, or 404 is not proof of a live Production deployment.
 
-The Production rehearsal opened `/saved` for Investor A and displayed “Beautiful Beach House”; Investor B’s `/saved` screen showed only B’s own property, “Cozy Cabin.”
+## Production status
+
+- The stable Production URL is https://prei-share-org-repo1.vercel.app/.
+- Production deployment and live behavior have not been verified successfully.
+- A Preview URL, localhost, or 404 is not proof of a live Production deployment.
+- Do not record a recorded walkthrough or privacy check until the stable Production URL is manually checked after a successful deployment of `main`.
 
 ## What changed since the topic 1 handoff
 
-Topic 1's shortlist is done and live on the existing Production site.
-
-Topic 1's previous warning that it was not yet on Production is retired.
+The saved-properties implementation and documentation are still awaiting final live verification.
 
 ## Delivery proof
 
 - Demo script: ../saved-properties/demo-script.md
 - What the rehearsal showed: ../saved-properties/demo-rehearsal.md
-- Green merge (pr-ci green, then human review, then merge; existing .github/workflows/pr-ci.yml unchanged): ../saved-properties/merge-record.md
-- Environment-variable name check (names only; values stay in the host dashboard, not in git): ../saved-properties/env-var-verification.md
+- Green merge record: ../saved-properties/merge-record.md
+- Environment-variable name check: ../saved-properties/env-var-verification.md
 - Production verification: ../saved-properties/production-verification.md
 
 ## What a hiring manager can check
 
-You directed an agent to draft notes, then judged them against the existing feature. You did not treat a preview link as the live site or paste secrets.
+The implementation should be judged against the feature behavior, including signed-in access, private saves, search integration, and More Like This.
+
+Do not treat a preview link as the live site or paste secrets into this file.
 
 ## Honest next actions
 
-None. The recorded Production walkthrough, stable URL, and privacy check are complete.
+- Deploy `main` successfully.
+- Open the stable Production URL and record the deployed commit.
+- Confirm the homepage and `/saved` behavior on the live site.
+- Complete the Investor A and Investor B privacy walkthrough.
+- Update this handoff only after that live verification succeeds.
 
 ## What we did not do
 
@@ -48,9 +54,3 @@ No new app. No recreated properties table. No second embedding column. No second
 - docs/saved-properties/merge-record.md
 - docs/saved-properties/env-var-verification.md
 - docs/saved-properties/production-verification.md
-
-## Privacy a sponsor can repeat
-
-Each investor can see and change only their own saves because the database returns only that person's rows. Hiding the Save button is not the protection.
-
-In the rehearsal, Investor A saw "Beautiful Beach House" on `/saved`, while Investor B saw only B's own property, "Cozy Cabin."
