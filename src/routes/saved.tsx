@@ -9,7 +9,7 @@ type SavedPageData = {
   saved: SavedProperty[]
 }
 
-export const Route = createFileRoute('/saved')({
+export const Route = createFileRoute()({
   beforeLoad: async () => {
     const session = await getSession()
     if (!session) {
@@ -41,7 +41,7 @@ function SavedPage() {
         </section>
       ) : (
         <ul>
-          {saved.map((item) => (
+          {saved.map((item: SavedProperty) => (
             <li key={item.id}>
               <p>Property {item.property_id}</p>
               <MoreLikeThis saved={item} />

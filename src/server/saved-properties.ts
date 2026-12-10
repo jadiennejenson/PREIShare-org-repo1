@@ -38,6 +38,9 @@ type SavedPropertyRow = {
 }
 
 function toSavedProperty(row: SavedPropertyRow): SavedProperty {
+  if (!row.listing) {
+    throw new Error('SavedPropertyRow.listing is required but was undefined');
+  }
   return {
     id: row.id,
     user_id: row.user_id,
@@ -100,15 +103,16 @@ export const listSavedProperties = createServerFn({ method: 'GET' }).handler(
     if (error) return { ok: false, error: 'Could not load your saved properties.' }
 
     const items = (data ?? [])
-      .filter((row) => savedRowBelongsToUser(row.user_id, session.userId))
-      .map((row) => toSavedProperty(row))
+      .filter((row: { user_id: string | null | undefined }) => savedRowBelongsToUser(row.user_id, session.userId))
+      .map((row: SavedPropertyRow) => toSavedProperty(row))
 
     return { ok: true, items }
   },
 )
 
 export const saveProperty = createServerFn({ method: 'POST' }).handler(
-  async ({ data }: { data: { propertyId?: string; userId?: string; user_id?: string } }): Promise<SavePropertyResult> => {
+  async (ctx): Promise<SavePropertyResult> => {
+    const data = ctx?.data as { propertyId?: string; userId?: string; user_id?: string } | undefined
     const property = propertyIdFromBrowser(data)
     if (!property.ok) return property
 
@@ -154,7 +158,8 @@ export const saveProperty = createServerFn({ method: 'POST' }).handler(
 )
 
 export const removeSavedProperty = createServerFn({ method: 'POST' }).handler(
-  async ({ data }: { data: { propertyId?: string; userId?: string; user_id?: string } }): Promise<RemoveSavedResult> => {
+  async (ctx): Promise<RemoveSavedResult> => {
+    const data = ctx?.data as { propertyId?: string; userId?: string; user_id?: string } | undefined
     const property = propertyIdFromBrowser(data)
     if (!property.ok) return property
 
