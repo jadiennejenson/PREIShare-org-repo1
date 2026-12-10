@@ -26,6 +26,21 @@ so the UI can be demoed before live backend integration.
    (commonly `npm run dev` or equivalent).
 3. Open the local URL printed in the terminal and visit `/dashboard`.
 
+## Run locally
+
+```sh
+npm install
+npm run dev
+```
+
+The development server runs on the Vite port configured in `vite.config.ts`, normally `http://localhost:5173`.
+
+Build before handoff:
+
+```sh
+npm run build
+```
+
 ## Short demo script
 1. Land on Dashboard Home — point out portfolio value / open deals at a glance.
 2. Use the sidebar to open Portfolio, Deals, and Profile.

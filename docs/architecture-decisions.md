@@ -37,3 +37,10 @@
 - Real money movement, trading, or compliance workflows
 - Final visual brand system
 - Production deployment hardening
+
+## References
+
+- Sprint brief: `../docs/sprint7-topic2-brief.md`
+- Information architecture: `../docs/ia.md`
+- Component plan: `../docs/component-plan.md`
+- Verification checklist: `../docs/saved-properties/verification-checklist.md`
