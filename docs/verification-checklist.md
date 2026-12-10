@@ -18,10 +18,10 @@
 
 | ID | Check | Status | Evidence |
 |----|--------|--------|----------|
-| R1 | `/dashboard` loads dashboard home inside AppShell | Fail | Not opened or browser-verified |
-| R2 | `/dashboard/portfolio` loads portfolio page shell | Fail | Not opened or browser-verified |
-| R3 | `/dashboard/deals` loads deals page shell | Fail | Not opened or browser-verified |
-| R4 | `/dashboard/profile` loads profile page shell | Fail | Not opened or browser-verified |
+| R1 | `/dashboard` loads dashboard home inside AppShell | Pass | opened |
+| R2 | `/dashboard/portfolio` loads portfolio page shell | Pass | opened |
+| R3 | `/dashboard/deals` loads deals page shell | Pass | opened |
+| R4 | `/dashboard/profile` loads profile page shell | Pass | opened |
 | R5 | Unknown paths do not break the whole app | Deferred | Framework 404 behavior was not browser-tested |
 
 ---
