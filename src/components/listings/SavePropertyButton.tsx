@@ -30,9 +30,7 @@ export function SavePropertyButton({
 
     try {
       if (saved) {
-        const result = await removeSavedProperty({
-          data: { propertyId },
-        })
+        const result = await removeSavedProperty({ propertyId })
 
         if (result && typeof result === 'object' && 'ok' in result && !result.ok) {
           setErrorMessage(
@@ -43,9 +41,7 @@ export function SavePropertyButton({
 
         setSaved(false)
       } else {
-        const result = await saveProperty({
-          data: { propertyId },
-        })
+        const result = await saveProperty({ propertyId })
 
         if (result && typeof result === 'object' && 'ok' in result && !result.ok) {
           setErrorMessage(

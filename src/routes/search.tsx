@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useState, type FormEvent } from 'react';
 import { SearchResults } from '../components/search/SearchResults';
 
-export const Route = createFileRoute('/search')({
+export const Route = createFileRoute()({
   component: PropertySearchPage,
 });
 
