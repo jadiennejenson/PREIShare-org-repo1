@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useState, type FormEvent } from 'react';
+import { SearchResults } from '../components/search/SearchResults';
 
 export const Route = createFileRoute('/search')({
   component: PropertySearchPage,
@@ -78,18 +79,7 @@ function PropertySearchPage() {
         <p>No matching properties yet. Try different words from the sample listings.</p>
       ) : null}
 
-      <ul>
-        {results.map((r) => (
-          <li key={r.id} style={{ marginBottom: '1rem' }}>
-            <strong>{r.title}</strong>
-            <div>
-              {r.description.slice(0, 160)}
-              {r.description.length > 160 ? '…' : ''}
-            </div>
-            <div>Similarity: {typeof r.similarity === 'number' ? r.similarity.toFixed(3) : '—'}</div>
-          </li>
-        ))}
-      </ul>
+      {status === 'done' ? <SearchResults results={results} /> : null}
     </main>
   );
 }

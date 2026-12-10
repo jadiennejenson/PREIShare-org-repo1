@@ -18,10 +18,11 @@ export const Route = createFileRoute('/saved')({
     }
   },
   loader: async (): Promise<SavedPageData> => {
-    // Owner comes from the session inside listSavedProperties.
-    // Do not read user_id from the URL, search params, or route params.
-    const saved = await listSavedProperties()
-    return { saved }
+    const result = await listSavedProperties()
+    if (!result.ok) {
+      throw new Error(result.error)
+    }
+    return { saved: result.items }
   },
   errorComponent: SavedError,
   component: SavedPage,
@@ -43,8 +44,7 @@ function SavedPage() {
           {saved.map((item) => (
             <li key={item.id}>
               <p>Property {item.property_id}</p>
-              {/* Use MoreLikeThis's real prop name and this row's listing id. */}
-              <MoreLikeThis propertyId={item.property_id} />
+              <MoreLikeThis saved={item} />
             </li>
           ))}
         </ul>
