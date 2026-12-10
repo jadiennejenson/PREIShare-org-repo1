@@ -223,7 +223,7 @@ export function App() {
             .map((part) => part[0])
             .join("")
             .slice(0, 2)
-            .toUpper()}
+            .toUpperCase()}
         </div>
 
         <form className="profile-form" onSubmit={saveProfile}>
