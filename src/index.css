@@ -38,8 +38,7 @@ a:hover {
 }
 
 body {
-  display: flex;
-  place-items: center;
+  display: block;
   min-width: 320px;
   min-height: 100vh;
 }

@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import type { ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { DealsList } from "./components/dashboard/DealsList";
 import { MetricCard } from "./components/dashboard/MetricCard";
 import { PortfolioSummary } from "./components/dashboard/PortfolioSummary";
@@ -21,116 +21,87 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  { label: "Dashboard", path: "/dashboard", href: "/dashboard" },
-  { label: "Listings", path: "/dashboard/listings", href: "/dashboard/listings" },
-  { label: "Property Search", path: "/search", href: "/search" },
-  { label: "Saved Properties", path: "/saved", href: "/saved" },
+  { label: "Home", path: "/dashboard", href: "/dashboard" },
+  { label: "Portfolio", path: "/dashboard/portfolio", href: "/dashboard/portfolio" },
+  { label: "Deals", path: "/dashboard/deals", href: "/dashboard/deals" },
+  { label: "Profile", path: "/dashboard/profile", href: "/dashboard/profile" },
 ];
 
 export function App() {
-  const path =
-    typeof window === "undefined" ? "/dashboard" : window.location.pathname;
-  const [query, setQuery] = useState("");
+  const [path, setPath] = useState(
+    typeof window === "undefined" ? "/dashboard" : window.location.pathname,
+  );
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const visibleProjects = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    if (!normalizedQuery) return projects;
+  useEffect(() => {
+    const handlePopState = () => setPath(window.location.pathname);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
-    return projects.filter((project) =>
-      [project.name, project.status, project.tags.join(" ")]
-        .join(" ")
-        .toLowerCase()
-        .includes(normalizedQuery),
-    );
-  }, [query]);
+  const navigate = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    event.preventDefault();
+    window.history.pushState({}, "", href);
+    setPath(href);
+    setMenuOpen(false);
+  };
 
-  const activeProjects = getProjectsByStatus(projects, "active");
+  const pageTitle =
+    path === "/dashboard/portfolio"
+      ? "Portfolio"
+      : path === "/dashboard/deals"
+        ? "Deals"
+        : path === "/dashboard/profile"
+          ? "Profile"
+          : path === "/dashboard"
+            ? "Home"
+            : "Page not found";
 
   let page: ReactNode;
 
-  if (path === "/dashboard/listings" || path === "/listings") {
+  if (path === "/dashboard/portfolio") {
     page = (
       <div className="page-stack">
         <section className="starter-hero compact">
-          <p className="starter-kicker">Investment opportunities</p>
-          <h1>Listings</h1>
-          <p className="starter-intro">
-            Explore open opportunities and review current portfolio holdings.
-          </p>
+          <p className="starter-kicker">Mock portfolio</p>
+          <h1>Portfolio</h1>
+          <p className="starter-intro">Review your placeholder investment holdings.</p>
         </section>
-
-        <section className="feature-grid listings-grid">
-          <DealsList />
-          <PortfolioTable />
-        </section>
+        <PortfolioTable />
       </div>
     );
-  } else if (path === "/search") {
-    page = (
-      <div className="page-stack">
-        <section className="starter-hero compact" id="property-search">
-          <p className="starter-kicker">Discover properties</p>
-          <h1>Property search</h1>
-          <p className="starter-intro">
-            Search by property name, status, or investment tags.
-          </p>
-
-          <div className="search-panel">
-            <label htmlFor="property-search-input">Search properties</label>
-            <input
-              id="property-search-input"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search name, status, or tags"
-            />
-          </div>
-        </section>
-
-        {visibleProjects.length === 0 ? (
-          <div className="empty-state">No properties match your search.</div>
-        ) : (
-          <section className="property-grid" aria-label="Search results">
-            {visibleProjects.map((project) => (
-              <article className="feature-card property-card" key={project.id}>
-                <div className="property-card__top">
-                  <span className="status-badge">{project.status}</span>
-                </div>
-                <h2>{project.name}</h2>
-                <p>Due {formatDueDate(project)}</p>
-                <div className="tag-list">
-                  {project.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </section>
-        )}
-      </div>
-    );
-  } else if (path === "/saved") {
+  } else if (path === "/dashboard/deals") {
     page = (
       <div className="page-stack">
         <section className="starter-hero compact">
-          <p className="starter-kicker">Your shortlist</p>
-          <h1>Saved properties</h1>
-          <p className="starter-intro">
-            Keep track of properties you want to revisit.
-          </p>
+          <p className="starter-kicker">Open opportunities</p>
+          <h1>Deals</h1>
+          <p className="starter-intro">Browse placeholder investment opportunities.</p>
         </section>
-
-        <section className="quick-start empty-state-card">
-          <div className="empty-state-card__icon" aria-hidden="true">★</div>
-          <h2>No saved properties yet</h2>
-          <p>Explore listings and add properties to your private shortlist.</p>
-          <a className="starter-link primary-button" href="/search">
-            Browse properties
-          </a>
-        </section>
+        <DealsList />
       </div>
     );
-  } else {
+  } else if (path === "/dashboard/profile") {
+    page = (
+      <section className="profile-card" aria-label="Investor profile">
+        <div className="profile-card__avatar" aria-hidden="true">SI</div>
+        <dl>
+          <dt>Name</dt>
+          <dd>Sample Investor</dd>
+          <dt>Email</dt>
+          <dd>investor@example.com</dd>
+          <dt>Member type</dt>
+          <dd>Individual investor</dd>
+        </dl>
+        <p className="sample-data-banner">Mock profile data</p>
+      </section>
+    );
+  } else if (path === "/dashboard" || path === "/") {
+    const activeProjects = getProjectsByStatus(projects, "active");
+
     page = (
       <div className="page-stack">
         <section className="starter-hero compact">
@@ -218,44 +189,88 @@ export function App() {
         </div>
       </div>
     );
+  } else {
+    page = (
+      <section className="empty-state-card">
+        <h1>Page not found</h1>
+        <p>The requested dashboard page does not exist.</p>
+        <a
+          className="starter-link primary-button"
+          href="/dashboard"
+          onClick={(event) => navigate(event, "/dashboard")}
+        >
+          Return to Home
+        </a>
+      </section>
+    );
   }
 
   return (
-    <div className="starter-page">
-      <header className="starter-header">
-        <a className="starter-brand" href="/dashboard" aria-label="PREIshare home">
-          <span className="starter-brand-dot" aria-hidden="true" />
-          <span>PREIshare</span>
-        </a>
-
-        <nav className="starter-nav" aria-label="Primary navigation">
-          {navItems.map((item) => {
-            const isActive =
-              item.path === "/dashboard"
-                ? path === "/" || path === "/dashboard"
-                : path === item.path || path.includes(item.path);
-
-            return (
-              <a
-                key={item.path}
-                href={item.href}
-                className={isActive ? "active" : ""}
-                aria-current={isActive ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
-
-        <div className="starter-actions">
-          <a href="/search" className="theme-toggle">
-            Find properties
+    <div className={`dashboard-shell ${menuOpen ? "nav-open" : ""}`}>
+      <aside className="dashboard-sidebar">
+        <div className="sidebar-brand-row">
+          <a
+            className="sidebar-brand"
+            href="/dashboard"
+            aria-label="PREIshare home"
+            onClick={(event) => navigate(event, "/dashboard")}
+          >
+            <span className="starter-brand-dot" aria-hidden="true" />
+            <span>PREIshare</span>
           </a>
-        </div>
-      </header>
 
-      <main className="starter-main">{page}</main>
+          <button
+            className="mobile-nav-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
+            aria-controls="dashboard-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span>
+          </button>
+        </div>
+
+        <nav
+          id="dashboard-navigation"
+          className="sidebar-nav"
+          aria-label="Investor navigation"
+        >
+          <ul>
+            {navItems.map((item) => {
+              const isActive =
+                item.path === "/dashboard"
+                  ? path === "/" || path === "/dashboard"
+                  : path === item.path;
+
+              return (
+                <li key={item.path}>
+                  <a
+                    href={item.href}
+                    className={isActive ? "active" : ""}
+                    aria-current={isActive ? "page" : undefined}
+                    onClick={(event) => navigate(event, item.href)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </aside>
+
+      <div className="dashboard-workspace">
+        <header className="dashboard-header">
+          <div>
+            <p className="dashboard-header__eyebrow">Investor workspace</p>
+            <h1>{pageTitle}</h1>
+          </div>
+          <span className="dashboard-status">Mock data</span>
+        </header>
+
+        <main className="dashboard-main">{page}</main>
+      </div>
     </div>
   );
 }
