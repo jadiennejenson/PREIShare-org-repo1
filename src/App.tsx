@@ -1,38 +1,43 @@
-import './App.css'
-import './index.css';
-import { projects } from "./data/projects";
-import { countByStatus, formatDueDate, getProjectsByStatus } from "./utils/projectUtils";
-import { AppShell } from './components/layout/AppShell'
+import "./App.css";
+import "./index.css";
 
-export default function App() {
-  const active = getProjectsByStatus(projects, "active");
+export function App() {
+  const path =
+    typeof window === "undefined"
+      ? "/"
+      : window.location.pathname;
+
+  const heading =
+    path === "/saved"
+      ? "Saved properties"
+      : path === "/search"
+        ? "Property search"
+        : "PREIshare";
 
   return (
-    <AppShell>
-      <main style={{ padding: 16, fontFamily: "system-ui" }}>
-        <h1>Project Tracker</h1>
+    <main style={{ maxWidth: 960, margin: "0 auto", padding: 24, fontFamily: "system-ui" }}>
+      <h1>{heading}</h1>
 
-        <section style={{ marginTop: 12 }}>
-          <h2>Summary</h2>
-          <ul>
-            <li>Planned: {countByStatus(projects, "planned")}</li>
-            <li>Active: {countByStatus(projects, "active")}</li>
-            <li>Blocked: {countByStatus(projects, "blocked")}</li>
-            <li>Done: {countByStatus(projects, "done")}</li>
-          </ul>
+      {path === "/" && (
+        <section>
+          <p>Find and save investment properties.</p>
+          <nav aria-label="Primary navigation">
+            <a href="/search">Search properties</a>
+            {" · "}
+            <a href="/saved">Saved properties</a>
+          </nav>
         </section>
+      )}
 
-        <section style={{ marginTop: 12 }}>
-          <h2>Active Projects</h2>
-          <ul>
-            {active.map((p) => (
-              <li key={p.id}>
-                <strong>{p.name}</strong> — Due: {formatDueDate(p)} — Tags: {p.tags.join(", ")}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </main>
-    </AppShell>
+      {path === "/search" && (
+        <p>Property search is available from this PREIshare screen.</p>
+      )}
+
+      {path === "/saved" && (
+        <p>Sign in to view and manage your saved properties.</p>
+      )}
+    </main>
   );
 }
+
+export default App;
