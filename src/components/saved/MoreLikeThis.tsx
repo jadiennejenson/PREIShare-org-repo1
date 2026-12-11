@@ -4,7 +4,7 @@ import type { SavedProperty } from "../../types/saved-property";
 // SCAFFOLD SEAM — replace this import with the export you found.
 // Real file is src/lib/property-search.ts, or src/lib/search/vector-search.ts
 // if that is what the repo already uses. Do not create a new module.
-import { searchSimilarProperties } from "../../lib/property-search";
+import { searchPropertiesByText } from "../../lib/property-search";
 
 type SimilarListing = {
   id: string;
@@ -29,7 +29,21 @@ function readPropertyId(saved: SavedProperty): string {
   return id;
 }
 
+function readSearchText(saved: SavedProperty): string {
+  const listing = saved.listing as
+    | { title?: string; description?: string }
+    | string
+    | null
+    | undefined;
+
+  if (typeof listing === "string") return listing;
+  if (listing?.title) return listing.title;
+  if (listing?.description) return listing.description;
+  return "";
+}
+
 export function MoreLikeThis({ saved }: MoreLikeThisProps) {
+  const searchText = readSearchText(saved);
   const propertyId = readPropertyId(saved);
   const [items, setItems] = useState<SimilarListing[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">(
@@ -43,9 +57,9 @@ export function MoreLikeThis({ saved }: MoreLikeThisProps) {
       try {
         // Call the EXISTING helper with the argument shape it already accepts.
         // Do not write SQL. Do not call a new rpc name.
-        const matches = await searchSimilarProperties(propertyId);
+        const matches = await searchPropertiesByText(searchText, MAX_SIMILAR);
         const others = matches
-          .filter((row) => row.id !== propertyId)
+          .filter((row) => row.id !== saved.property_id)
           .slice(0, MAX_SIMILAR);
         if (!ignore) {
           setItems(others);
@@ -62,7 +76,7 @@ export function MoreLikeThis({ saved }: MoreLikeThisProps) {
     return () => {
       ignore = true;
     };
-  }, [propertyId]);
+  }, [searchText, saved.property_id]);
 
   if (status === "loading") {
     return <p>Looking for similar listings…</p>;

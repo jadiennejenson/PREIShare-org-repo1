@@ -13,11 +13,12 @@
  */
 import { createServerFn } from '@tanstack/react-start'
 import type { SavedProperty } from '../types'
+import { createServerSupabaseClient } from '../lib/supabase/server'
+
 // MATCH the existing server helper. Examples already in this app:
 //   src/lib/supabase/server.ts
 //   src/lib/supabase.server.ts
 // Never import the browser client here.
-import { getSupabaseServerClient } from '../lib/supabase/server'
 
 export function savedRowBelongsToUser(
   rowUserId: string | null | undefined,
@@ -28,20 +29,24 @@ export function savedRowBelongsToUser(
   return rowUserId === sessionUserId
 }
 
-type SavedRow = {
+type SavedPropertyRow = {
   id: string
   user_id: string
   property_id: string
   created_at: string
+  listing?: SavedProperty['listing']
 }
 
-function toSavedProperty(row: SavedRow): SavedProperty {
-  // Rename these fields if your SavedProperty type uses different names.
+function toSavedProperty(row: SavedPropertyRow): SavedProperty {
+  if (!row.listing) {
+    throw new Error('SavedPropertyRow.listing is required but was undefined');
+  }
   return {
     id: row.id,
-    userId: row.user_id,
-    propertyId: row.property_id,
-    createdAt: row.created_at,
+    user_id: row.user_id,
+    property_id: row.property_id,
+    created_at: row.created_at,
+    listing: row.listing,
   }
 }
 
@@ -58,10 +63,10 @@ export type RemoveSavedResult =
   | { ok: false; error: string }
 
 async function sessionUserId(): Promise<
-  { ok: true; userId: string; supabase: ReturnType<typeof getSupabaseServerClient> }
+  { ok: true; userId: string; supabase: ReturnType<typeof createServerSupabaseClient> }
   | { ok: false; error: string }
 > {
-  const supabase = getSupabaseServerClient()
+  const supabase = createServerSupabaseClient()
   const { data, error } = await supabase.auth.getUser()
   if (error || !data.user?.id) {
     return { ok: false, error: 'Sign in required.' }
@@ -98,15 +103,16 @@ export const listSavedProperties = createServerFn({ method: 'GET' }).handler(
     if (error) return { ok: false, error: 'Could not load your saved properties.' }
 
     const items = (data ?? [])
-      .filter((row) => savedRowBelongsToUser(row.user_id, session.userId))
-      .map((row) => toSavedProperty(row))
+      .filter((row: { user_id: string | null | undefined }) => savedRowBelongsToUser(row.user_id, session.userId))
+      .map((row: SavedPropertyRow) => toSavedProperty(row))
 
     return { ok: true, items }
   },
 )
 
 export const saveProperty = createServerFn({ method: 'POST' }).handler(
-  async ({ data }: { data: { propertyId?: string; userId?: string; user_id?: string } }): Promise<SavePropertyResult> => {
+  async (ctx): Promise<SavePropertyResult> => {
+    const data = ctx?.data as { propertyId?: string; userId?: string; user_id?: string } | undefined
     const property = propertyIdFromBrowser(data)
     if (!property.ok) return property
 
@@ -152,7 +158,8 @@ export const saveProperty = createServerFn({ method: 'POST' }).handler(
 )
 
 export const removeSavedProperty = createServerFn({ method: 'POST' }).handler(
-  async ({ data }: { data: { propertyId?: string; userId?: string; user_id?: string } }): Promise<RemoveSavedResult> => {
+  async (ctx): Promise<RemoveSavedResult> => {
+    const data = ctx?.data as { propertyId?: string; userId?: string; user_id?: string } | undefined
     const property = propertyIdFromBrowser(data)
     if (!property.ok) return property
 

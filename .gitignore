@@ -5,3 +5,4 @@
 
 # Keep local examples tracked if you use them
 !.env.local.example
+node_modules
